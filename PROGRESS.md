@@ -15,6 +15,7 @@ Jayden 결정: Pogl에 "비공개 시험만". publish는 호출하지 않았다.
 | Feltfoot | `6d4e670f-b535-4cf6-940d-b180c362faf1` | `~/projects/pogl-ports/feltfoot/` | checkOnly 통과(오류·경고 0) | 비공개 version 1 저장 |
 | Patchwork | `44970707-0e7b-4fa1-8c70-1bf2a598910c` | `~/projects/pogl-ports/patchwork/` | checkOnly 통과(오류·경고 0, 첫 시도) | 비공개 version 1 저장 |
 | Wool Jars | `8ad3653f-be97-4492-a366-87f780bd8478` | `~/projects/pogl-ports/wool-jars/` | checkOnly 통과(오류·경고 0, 첫 시도) | 비공개 version 1 저장 |
+| Yarn Drop | `28aa79a7-dab9-4044-b28b-eefb9340d2db` | `~/projects/pogl-ports/yarn-drop/` | checkOnly 통과(오류·경고 0, 첫 시도) | 비공개 version 1 저장 |
 
 원본 `play/*.html`은 건드리지 않았다. 규격만 맞추고 게임성은 그대로:
 - `index.html`(마크업·CSS, 글자 없음) + `main.js`(원본 스크립트를 module로) + `strings.js`(보이는 글자 전부, 한국어) + `pogl.json`(players 1) + `pogl.manifest.json`, `<html data-pogl-room="auto">`, `platformLogic: true`.
@@ -29,12 +30,13 @@ Jayden 결정: Pogl에 "비공개 시험만". publish는 호출하지 않았다.
 - Feltfoot 폰 세로: HUD(만든 인형 0 · 꿰매 붙이세요 · 선반 · 소리 켬), 가운데 펠트 몸통, 아래 쟁반에 "다리 · 8개 남음". 부품을 붙인 뒤·걷는 화면은 스크린샷에 없다(검사기 입력이 거기까지 안 감).
 - Patchwork 폰 세로: HUD(꿰맨 줄 0 · 퀼트 0 · 소리 켬), 고양이가 틀 위에 앉아 있고 8×8 퀼트 틀에 미리 꿰맨 조각들, 아래 쟁반에 조각 3개(첫 조각 선택 표시). 가로·데스크톱은 세로 밴드 + 양옆 빈 천. 줄이 바느질되는 장면·퀼트 접힘은 스크린샷에 없다. 소리 10개(place·deny·pick·stitch_0~5·fold).
 - Wool Jars 폰 세로: HUD(항아리 1 · 되돌리기(흐림, 아직 기록 없음) · 소리 켬), 두 선반에 펠트 항아리 3+2개, 노랑·주황·빨강 양모가 섞여 있고 빈 항아리 1개. 가로·데스크톱은 세로 밴드, 선반 점선이 화면 끝까지 이어짐(원본 그리기 그대로). 판은 무작위라 세 화면마다 배치가 다르다. 소리 8개(lift·drop_0~3·deny·done·solved).
+- Yarn Drop 폰 세로: HUD(가장 큰 1 · 합친 수 0 · 소리 켬), 위에 떨어뜨릴 실뭉치 1과 흐린 '다음' 1, 5열 바구니 아래 세 줄에 1·2·3 실뭉치. 가로·데스크톱은 세로 밴드. 합쳐지는 장면·고양이 정리는 스크린샷에 없다. 소리 13개(land·merge_2~10·deny·tidy·record). merge는 사다리 칸(v+chain)마다 구웠고 덜컥 높이도 그 칸 기준이라, 연쇄 중 덜컥이 원본보다 조금 높다(음 높이는 원본과 같다).
 
 미확인·못 한 것:
 - imported 분류·Remix OFF·AI 학습 제외를 MCP 도구로 확인·설정할 수 없다(해당 설정 없음).
 - 실제 폰에서 플레이·소리·저장 이어하기는 안 해 봤다. 구운 WAV가 원본 합성음과 귀로 같은지도 안 들어 봤다.
 - 공개(publish)는 안 함 — 결정은 Jayden.
-- 남은 코지 게임: yarn-drop, duck-line (같은 방식). 업로드: 작은 pogl.json·strings.js는 content로, 나머지는 large-file — 같은 게임에 두 번째 upload_files(checkOnly:false)부터는 서버가 앞서 PUT한 파일을 그대로 써서 재전송 불필요. 삶 오프라인판은 보류.
+- 남은 코지 게임: duck-line (같은 방식). 업로드: 작은 pogl.json·strings.js는 content로, 나머지는 large-file — 같은 게임에 두 번째 upload_files(checkOnly:false)부터는 서버가 앞서 PUT한 파일을 그대로 써서 재전송 불필요. 삶 오프라인판은 보류.
 - 유명 게임과 이름이 겹쳐 올리지 않을 목록(games.json): Dino Jump, Space Shooter, Cyber Snake (그 밖에 Neon Breaker·Cyber Memory도 이름이 일반적이라 판단 필요).
 
 
