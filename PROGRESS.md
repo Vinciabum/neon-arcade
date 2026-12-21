@@ -4,6 +4,38 @@
 
 ---
 
+## 2026-12-21 — Pogl 비공개 시험
+
+Jayden 결정: Pogl에 "비공개 시험만". publish는 호출하지 않았다. 약관·공개 단계는 나오지 않았다.
+중간에 지시 변경 — 삶(insaeng-yebo) 오프라인판은 미루고(손대지 않음), neon-arcade 코지 게임을 순서대로.
+
+| 게임 | gameId | 사본 | 검사 | 저장 |
+|---|---|---|---|---|
+| Feltling | `79883d95-662e-44de-9cb4-721d29f79ca9` | `~/projects/pogl-ports/feltling/` | checkOnly 통과(오류·경고 0) | 비공개 version 1 저장 |
+| Feltfoot | `6d4e670f-b535-4cf6-940d-b180c362faf1` | `~/projects/pogl-ports/feltfoot/` | checkOnly 통과(오류·경고 0) | 비공개 version 1 저장 |
+
+원본 `play/*.html`은 건드리지 않았다. 규격만 맞추고 게임성은 그대로:
+- `index.html`(마크업·CSS, 글자 없음) + `main.js`(원본 스크립트를 module로) + `strings.js`(보이는 글자 전부, 한국어) + `pogl.json`(players 1) + `pogl.manifest.json`, `<html data-pogl-room="auto">`, `platformLogic: true`.
+- localStorage → `pogl.save/pogl.load`(같은 필드, `version: 1`). 불러오기는 1.5초 타임아웃 뒤 빈 저장으로 진행.
+- 소리: 원본 WebAudio 즉석 합성을 **같은 레시피로 WAV에 구워** `assets/`에 넣고 `pogl.audio.play`로 튼다(Feltling 18개, Feltfoot 12개). 플랫폼 음소거를 따른다.
+- `performance.registerSurface(canvas, {kind:'2d', resize})` → `reportPlayable()`. dpr은 플랫폼 값.
+- 공유 카드에서 just1game.com 주소 줄과 share url 제거. canonical·robots 메타 제거. 외부 글꼴·CDN 없음.
+- 업로드는 전부 `pogl:large-file` + 서명 URL PUT(응답의 curl). base64 인라인은 토큰이 너무 커서 안 씀.
+
+스크린샷으로 본 것(검사기 화면, 실제 폰 아님):
+- Feltling 폰 세로: 위 펠트 HUD(실 0 · 맨살 · 카드 · 소리 켬), 초원 위 소품 12개 중 7개에 실밥, 첫 실밥에 안내 원, 고양이, 아래 모래 위 맨살 물범. 가로·데스크톱은 세로 밴드 + 양옆 어둡게 — 원본과 같다.
+- Feltfoot 폰 세로: HUD(만든 인형 0 · 꿰매 붙이세요 · 선반 · 소리 켬), 가운데 펠트 몸통, 아래 쟁반에 "다리 · 8개 남음". 부품을 붙인 뒤·걷는 화면은 스크린샷에 없다(검사기 입력이 거기까지 안 감).
+
+미확인·못 한 것:
+- imported 분류·Remix OFF·AI 학습 제외를 MCP 도구로 확인·설정할 수 없다(해당 설정 없음).
+- 실제 폰에서 플레이·소리·저장 이어하기는 안 해 봤다. 구운 WAV가 원본 합성음과 귀로 같은지도 안 들어 봤다.
+- 공개(publish)는 안 함 — 결정은 Jayden.
+- 남은 코지 게임: patchwork, wool-jars, yarn-drop, duck-line (같은 방식, 미착수). 삶 오프라인판은 보류.
+- 유명 게임과 이름이 겹쳐 올리지 않을 목록(games.json): Dino Jump, Space Shooter, Cyber Snake (그 밖에 Neon Breaker·Cyber Memory도 이름이 일반적이라 판단 필요).
+
+
+---
+
 ## 2026-09-15 (4) — 사이트를 게임 포털 배치로
 
 ### 먼저 쟀다
