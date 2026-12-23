@@ -4,6 +4,27 @@
 
 ---
 
+## 2026-12-23 — Pogl 6개 공개
+
+Jayden이 "공개해"라고 직접 지시. 6개 모두 version 1을 publish했고 전부 `published: true`. 약관 동의·독점·AI 학습·Remix 선택은 나오지 않았다(동의한 것 없음).
+
+| 게임 | 공개 링크 | 게스트·375×812에서 해 본 조작 |
+|---|---|---|
+| Feltling | https://pogl.com/@vinciabum/feltling | 버섯 탭 → 실 0→1 |
+| Feltfoot | https://pogl.com/@vinciabum/feltfoot | 다리 끌기 → 몸통에 붙음 |
+| Patchwork | https://pogl.com/@vinciabum/patchwork | 조각 선택 → 칸 탭 → 놓임 |
+| Wool Jars | https://pogl.com/@vinciabum/wool-jars | 빨강 2뭉치를 다른 항아리로 옮김 |
+| Yarn Drop | https://pogl.com/@vinciabum/yarn-drop | 첫 열에 1 떨어짐 |
+| Duck Line | https://pogl.com/@vinciabum/duck-line | 시작 → 연못·오리 화면 |
+
+- 내장 브라우저에서 확인한 것이다. 실제 폰, 소리, 한 판 끝까지, 로그인 상태 저장·이어하기는 안 봤다.
+- 게스트에게는 "로그인해야 저장됩니다" 띠가 뜬다.
+- 콘솔에 403과 "fetching the script" 오류가 반복된다. 원인은 확인 못 했다. 위 조작에는 지장이 없었다.
+- imported 분류·Remix OFF·AI 학습 제외는 여전히 미확인 — MCP에 없으니 Studio에서 봐야 한다. 정산 설정은 안 함.
+- 다음: 플레이 수·수익을 보고 나머지 게임을 정한다.
+
+---
+
 ## 2026-12-21 — Pogl 비공개 시험
 
 Jayden 결정: Pogl에 "비공개 시험만". publish는 호출하지 않았다. 약관·공개 단계는 나오지 않았다.
