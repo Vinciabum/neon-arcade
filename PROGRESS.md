@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-25 (5) — just1game.com: "Night Shift Rules" 배포, Pogl 첫 화면 단축
+
+- https://just1game.com/games/night-shift-rules/ 배포(커밋 b622131). Pogl "새벽 편의점 근무수칙"의 영어판. 처음으로 three.js(MIT)와 모델·그림·소리 파일을 쓰는 게임이라 홈·소개·문의·크레딧·README 문구를 고쳤다.
+- 실제 사이트 확인(Playwright, Mac GPU): 390×844·390×664·1280×900에서 근무 시작까지 오류 0. 게임 파일을 바로 열면 시작 버튼까지 0.50~0.55초.
+- 게임 틀 폭이 300px 미만이면(대부분의 폰, 낮은 창) "Play full screen"을 띄워 `/play/` 페이지로 연다.
+- `npm run verify`는 **불합격**: 20.8fps(기준 50). 검사 브라우저가 SwiftShader(CPU)로 그려서다. `--use-angle=metal`을 준 사본으로는 120fps, 게이트 1·2 통과. 게이트는 고치지 않았다. `__GAME__` 계약이 없어 legacy 모드.
+- 원본은 `~/projects/pogl-ports/night-store-src/web/`(`node build.mjs`가 `play/`에 쓴다).
+- Pogl은 version 4: 시작 버튼까지 5.50초 → 3.68 / 1.69 / 1.60초.
+- 확인 못 함: 실제 폰의 속도와 조작, 소리.
+
+---
+
 ## 2026-12-25 (4) — Pogl: "새벽 편의점 근무수칙" 공개
 
 - version 3 공개. 주소: https://pogl.com/ko/@vinciabum/game-v4dc7x
