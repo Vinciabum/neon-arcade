@@ -1334,5 +1334,72 @@
       "Spawn decisions for armoured, sealed and heavy packets use probability accumulators rather than a random roll per frame — each frame adds the current rate to a counter and fires when it crosses one. The sequence is then completely deterministic for a given elapsed time, which makes a run reproducible and makes tuning possible at all. A sealed packet awards score but no integrity, so a passive player cannot accidentally heal their way past the point where the game is supposed to end."
     ],
     "captureFromMs": 3600
+  },
+  {
+    "slug": "night-shift-rules",
+    "title": "Night Shift Rules",
+    "tagline": "You work alone in a shop from midnight to six, and not every customer is a person. The rules tell you which.",
+    "description": "Work ten nights alone in a Seoul corner shop. Scan items, check IDs, watch the CCTV and follow the rules, because some of the customers are not people.",
+    "tag": "Horror",
+    "genreTerm": "convenience store horror game",
+    "controls": {
+      "keyboard": "None. Click items and buttons, and drag the view to look around.",
+      "touch": "Tap items to scan them, tap the buttons to act, and drag to look around."
+    },
+    "howToPlay": [
+      "Read the rules before each night. New ones are highlighted, and most nights add at least one.",
+      "Tap every item on the counter to scan it, then press Sell and count out the change.",
+      "If there is alcohol, check the ID first. The birth year and the photo both have to be right.",
+      "Look at the CCTV whenever a customer feels wrong, and press Refuse if they break a rule.",
+      "Three warnings in one night and you are fired. Reach 6 a.m. to get paid and buy equipment."
+    ],
+    "tips": [
+      "Look at the CCTV before you sell, not after. A missing shadow or a missing customer only shows on the screen.",
+      "Refill the shelves while nobody is at the counter. Each gap you fill is paid, and empty shelves send customers away.",
+      "Read the notes stuck up around the shop. One ending can only be reached if you have collected enough of them."
+    ],
+    "mechanics": {
+      "input": "tap-target",
+      "goal": "survive",
+      "failure": "wrong-input",
+      "world": "single-scene"
+    },
+    "faq": [
+      {
+        "q": "How many nights are there?",
+        "a": "Ten story nights, then an endless overtime mode with random conditions. The tenth night has three different endings, and you can go back to any night you have already finished."
+      },
+      {
+        "q": "What happens if I break a rule?",
+        "a": "You get a warning. Three in one night and you are fired, but you only lose that night: your money, equipment and notes from earlier nights stay, and you can try the same night again."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser at the end of each night. Clearing this site’s browser data erases it, and it does not follow you to another device."
+      },
+      {
+        "q": "Is it very scary?",
+        "a": "It is tense rather than bloody. There are strange customers, blackouts and a few sudden moments with loud sounds, so you may want the sound off or low. There is no gore."
+      },
+      {
+        "q": "Why are the shop signs in Korean?",
+        "a": "The shop is in Seoul, so the sign and the packaging are Korean. Everything you need in order to play is in English, and the register shows each item’s name when you scan it."
+      }
+    ],
+    "releasedAt": "2026-12-25",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 23500,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "The idea came from a kind of Korean internet horror story written as a list of workplace rules. Each rule is ordinary until one of them is not. A shop counter suits that well, because the job already is a set of rules: check the ID, count the change, refill the shelf. The strange rules sit in the same list and are followed with the same buttons, so the ordinary work never stops while you wonder about the person in front of you.",
+      "Most of the checking happens on the CCTV screen instead of on the customer. What a person looks like at the counter and what the camera shows can disagree, and only one of them is safe to act on. That makes looking a decision that costs time, with someone waiting, rather than something you do by default.",
+      "This is the first game here in full 3D. The shop, the people and the products were modelled for it in Blender, and the light in the shop was calculated there and stored as a picture, so a phone does not have to work out any shadows while you play. It is drawn with three.js, an open-source library, which makes it the one game on this site that is more than a single file."
+    ]
   }
 ]

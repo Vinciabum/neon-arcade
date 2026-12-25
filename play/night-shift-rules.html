@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Shift Rules</title>
+<style>
+:root{--ink:#17201d;--paper:#f6f1e2;--green:#0f7f62;--deep:#0a2a24;--gold:#f4bd3a;--red:#c8372d;--night:rgba(9,16,18,.82)}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none;font-family:var(--pogl-font,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif);background:#070a12;color:#fff;word-break:keep-all}
+#game{position:fixed;inset:0;width:100vw;height:100dvh;display:block;outline:none}
+#shade{position:fixed;inset:0;pointer-events:none;background:#000;opacity:1;transition:opacity .45s}
+#ui{position:fixed;inset:0;z-index:2;pointer-events:none;--top:calc(env(safe-area-inset-top,0px) + 56px);--bot:calc(env(safe-area-inset-bottom,0px) + 14px)}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.42) 100%)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+.hud{position:absolute;top:var(--top);left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.clock{font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.clock small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:5px}
+.right{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.6);font-size:18px}
+.warns{display:flex;gap:5px;justify-content:flex-end;margin-top:7px}
+.warns i{width:20px;height:7px;border-radius:2px;background:rgba(255,255,255,.28)}
+.warns i.on{background:var(--red);box-shadow:0 0 8px var(--red)}
+.hint{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 74px);text-align:center;font-size:16px;font-weight:600;text-shadow:0 1px 6px #000,0 0 2px #000}
+.bar{position:absolute;left:12px;right:12px;bottom:var(--bot);display:flex;gap:8px;justify-content:center;max-width:560px;margin:0 auto}
+.bar button{flex:1;min-height:56px;border-radius:10px;background:var(--night);font-weight:700;font-size:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);white-space:nowrap}
+.bar button:active{transform:scale(.96)}
+.bar button.go{background:var(--green)}.bar button.no{background:var(--red)}
+.bar button[disabled]{opacity:.4;pointer-events:none}
+.bar button.due{animation:due 1s infinite alternate}
+@keyframes due{to{box-shadow:inset 0 0 0 3px var(--gold)}}
+.say{position:absolute;max-width:220px;padding:10px 14px;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;transform:translate(-50%,-100%);box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:normal;width:max-content}
+.say::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.say.odd{background:#0d1113;color:#dfe9e4}
+.total{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 104px);display:flex;justify-content:center}
+.total b{background:var(--night);border-radius:8px;padding:7px 14px;font-size:20px;font-variant-numeric:tabular-nums;color:#ffe08a}
+.toast{position:absolute;left:0;right:0;bottom:calc(var(--bot) + 104px);text-align:center;font-weight:700;font-size:21px;color:#ffe08a;text-shadow:0 2px 10px #000;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:none}
+.total:not(.hide)~.toast{bottom:calc(var(--bot) + 152px)}
+.alarm{position:absolute;left:16px;right:16px;top:calc(var(--top) + 66px);max-width:440px;margin:0 auto;background:var(--red);border-radius:10px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.alarm b{display:block;font-size:19px}.alarm span{font-size:16px;line-height:1.4;display:block;margin-top:4px}
+.count{position:absolute;left:0;right:0;top:calc(var(--top) + 60px);text-align:center;font-size:58px;font-weight:700;color:#ff6b5e;font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(200,40,30,.8)}
+.modal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--top) + 4px) 18px var(--bot);background:rgba(4,8,9,.6);pointer-events:auto}
+.sheet{position:relative;width:100%;max-width:400px;max-height:100%;overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border-radius:4px;padding:24px 20px 20px;box-shadow:0 20px 50px rgba(0,0,0,.5);box-sizing:border-box}
+.sheet h2{margin:0 0 4px;font-size:25px;line-height:1.2}.sheet p{margin:0;font-size:16px;line-height:1.45}
+.rules{list-style:none;margin:14px 0 0;padding:0}
+.rules li{display:grid;grid-template-columns:30px 1fr;padding:9px 0;border-top:1px solid #d9d0b6;font-size:16px;line-height:1.42}
+.rules li::before{content:attr(data-n);font-weight:700}
+.rules li.new{font-weight:700}.rules mark{background:none;color:inherit}.rules li.new mark{background:linear-gradient(transparent 55%,#ffd96b 55%)}
+.by{text-align:right;margin-top:10px!important;font-weight:700}
+.big{display:block;width:100%;min-height:54px;margin-top:16px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:18px}
+.big.sub{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;margin-top:10px}
+.big:active{transform:scale(.98)}
+.card{width:100%;max-width:350px;aspect-ratio:1.58;background:linear-gradient(120deg,#e9f1ee,#f6efe3 50%,#dfeaf2);color:var(--ink);border-radius:14px;padding:16px;box-sizing:border-box;display:grid;grid-template-columns:1fr 96px;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.card h3{margin:0 0 10px;font-size:19px}.card dl{margin:0;font-size:14px}.card dt{opacity:.65}.card dd{margin:0 0 7px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.card canvas{width:96px;height:119px;border-radius:4px;object-fit:cover}.card footer{grid-column:1/-1;font-size:13px;text-align:center;align-self:end}
+.idbox{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}.idbox p{margin:0;font-weight:600}
+.idbox .big{max-width:350px;margin-top:4px}
+.rows{margin:12px 0 0;display:grid;gap:6px;font-size:17px;font-variant-numeric:tabular-nums}.rows div{display:flex;justify-content:space-between;gap:12px}.rows .sum{border-top:2px solid var(--ink);padding-top:8px;font-weight:700;font-size:21px}.rows .minus{color:var(--red)}
+.coins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.coins button{min-height:58px;border-radius:8px;font-weight:700;font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
+.coins .c5000{background:#a4632b}.coins .c1000{background:#37699b}.coins .c500,.coins .c100{background:#7d858a;border-radius:40px}
+.ups{margin-top:16px;display:grid;gap:8px}.ups h3{margin:0;font-size:18px}
+.up{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid #d9d0b6;padding-top:8px;font-size:15px}
+.up b{font-size:17px;display:block}.up button{min-height:46px;padding:0 13px;border-radius:8px;background:var(--gold);font-weight:700;font-size:15px}.up button[disabled]{background:#e2dac4;color:#7a7462}
+.titlebox{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--top) + 18px) 22px calc(var(--bot) + 12px);max-width:520px;margin:0 auto;pointer-events:auto}
+.titlebox h1{margin:0;font-size:46px;line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.titlebox p{margin:12px 0 0;font-size:18px;font-weight:600;text-shadow:0 1px 10px #000}
+.titlebox .meta{display:flex;justify-content:space-between;font-weight:700;font-size:16px;text-shadow:0 1px 8px #000}
+.titlebox .big.sub{background:rgba(9,16,18,.55)}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px}
+@media (orientation:landscape) and (max-height:520px){.hud{top:calc(env(safe-area-inset-top,0px) + 14px)}#ui{--top:calc(env(safe-area-inset-top,0px) + 14px)}.titlebox{margin:0;max-width:440px}.titlebox h1{font-size:34px}.bar{max-width:640px}.hint{bottom:calc(var(--bot) + 64px)}.total{justify-content:flex-start;bottom:calc(var(--bot) + 70px)}}
+#ui.modal-on .hint,#ui.modal-on .bar,#ui.modal-on .say,#ui.modal-on .total{visibility:hidden}
+.stick{position:sticky;bottom:0;box-shadow:0 -8px 0 4px var(--paper),0 24px 0 4px var(--paper)}
+.tight .rules li{padding:6px 0;font-size:15px;line-height:1.36}.tight .rules{margin-top:8px}
+
+.bar button.talk{white-space:normal;font-size:15px;line-height:1.25;padding:6px 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.titlebox .note{margin:8px 0 0;font-size:15px;text-align:center}
+.cond{margin-top:8px!important;font-weight:700;color:var(--red)}
+.nights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.nights button{min-height:52px;padding:0 12px;border-radius:8px;background:#e6decb;color:var(--ink);font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center}.nights button[disabled]{opacity:.4}
+.nights i,.grade b{font-style:normal;font-weight:800}.g4{color:#b26a00}.g3{color:var(--green)}.g2{color:#37699b}.g1{color:var(--red)}
+.grade{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:17px;font-weight:700}.grade b{font-size:40px;line-height:1}
+.sec{margin-top:16px;display:grid;gap:7px}.sec h3{margin:0;font-size:18px}.sec p{font-size:15px}.sec .memo{background:#ffeaa0;padding:10px 12px;border-radius:3px}.sec .none{color:#756d59}.reg{display:flex;justify-content:space-between;font-size:16px}
+.memo-page{background:#ffeaa0}.sheet .body{margin-top:12px;font-size:18px;line-height:1.6}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.boxes button{min-height:76px;border-radius:5px;background:#c39a66;color:var(--ink);display:grid;place-content:center;gap:2px;font-size:16px;font-weight:600}.boxes b{font-size:22px;font-variant-numeric:tabular-nums}
+@media (orientation:landscape) and (max-height:520px){.total:not(.hide)~.toast{bottom:calc(var(--bot) + 100px)}}
+/* 영어판·사이트 전용 */
+html,body{word-break:normal;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#boot{z-index:1;--top:56px;--bot:14px}.load{display:none}
+#mute{position:fixed;z-index:1;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;min-height:44px;padding:0 10px;font-size:14px;font-weight:600;opacity:.8;text-shadow:0 1px 6px #000}
+.bar button{font-size:15px;padding:0 4px}.bar{gap:6px}
+.titlebox .big.sub{padding:0 6px}
+.up button{white-space:nowrap}
+@media (max-width:374px){.bar button{font-size:13px}}
+@media (orientation:landscape) and (max-height:520px){#mute{right:auto;left:50%;transform:translateX(-50%)}#boot{--top:14px}}
+
+/* 종이(규칙·메모·결과)가 떠 있는 동안은 소리 버튼을 숨긴다: 가로 화면에서 겹친다 */
+#ui.modal-on~#mute{visibility:hidden}
+
+/* 사이트의 게임 틀은 폰에서 240px 안팎, 가로로 들면 141px까지 줄어든다. 틀 안에서 좁으면 전체 화면으로 열게 한다 */
+#tiny{display:none}
+@media (max-width:299px){.framed #tiny{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px;background:#0a1220;color:#fff;font-size:16px;font-weight:600;line-height:1.35;text-align:center}#tiny p{margin:0}#tiny a{display:grid;place-items:center;min-height:52px;padding:4px 8px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none}}
+</style>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://just1game.com/games/night-shift-rules/">
+<script defer src="night-shift-rules/assets.js"></script>
+<script defer src="night-shift-rules/game.js"></script>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<div id="shade"></div>
+<div id="boot" class="titlebox"><div><h1>Night Shift Rules</h1><p>Midnight to six. Alone.</p></div><p class="note">Turning on the lights</p></div>
+<div id="ui"></div>
+<button id="mute" type="button"></button>
+<div id="tiny"><p>This game needs more room</p><a href="night-shift-rules.html" target="_top">Play full screen</a></div>
+</body>
+</html>

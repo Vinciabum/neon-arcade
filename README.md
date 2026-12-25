@@ -1,7 +1,7 @@
 # Neon Arcade
 
 Original HTML5 games, published at **[just1game.com](https://just1game.com)**.
-Every game is built in-house with vanilla JavaScript and HTML5 Canvas.
+Every game is built in-house, almost all with nothing but vanilla JavaScript and HTML5 Canvas.
 
 ## Structure
 
@@ -9,7 +9,7 @@ Every game is built in-house with vanilla JavaScript and HTML5 Canvas.
 |---|---|
 | `games.json` | Single source of truth for all game metadata |
 | `content/notes/` | Dev-note articles — `index.json` for metadata, one HTML fragment per post |
-| `play/<slug>.html` | The game itself (self-contained, `noindex`) |
+| `play/<slug>.html` | The game itself (`noindex`). Self-contained, except `night-shift-rules`, which has a data folder |
 | `templates/` | Page templates |
 | `build.js` | Static site generator + validation gates |
 | `tools/` | Path rules, validation, rendering, thumbnail capture |
@@ -47,7 +47,7 @@ npm run verify    # run every game through the technical and play-test gates
 
 ## Games
 
-Twenty games are published. `games.json` is the authoritative list.
+`games.json` is the authoritative list of published games.
 
 Each entry carries a `notes` array — two or three paragraphs of design notes rendered
 into the landing page. That field is the reason the game pages are not twenty copies of
@@ -62,15 +62,16 @@ with a description outside the 70–170 character range the output SEO gate enfo
 
 ## Third-party assets
 
-**There are none.** Every image, sound and line of code served from this domain is
-original work:
+**There is one: three.js** (MIT), used by `play/night-shift-rules/`, with its licence next to it and an
+entry on `/credits/`. That game also has its own 3D models, textures and sound files, all made for it;
+its source is kept outside this repository. Everything else served from this domain is original work:
 
-- Game graphics are drawn at runtime in canvas code, or are SVG files drawn for this site
+- Other game graphics are drawn at runtime in canvas code, or are SVG files drawn for this site
   (`jumper.svg`, `cactus.svg`, `coin.svg`), or are inline base64 SVG data URIs.
-- All audio is synthesised with the Web Audio API. There are no sound files.
+- Other audio is synthesised with the Web Audio API, with no sound files.
 - Thumbnails and share cards are generated from real screenshots of the games running.
 
-The one exception is type: Fredoka and Outfit, plus a display face in nine of the older games, are
+The other exception is type: Fredoka and Outfit, plus a display face in nine of the older games, are
 served from Google Fonts rather than this domain. They are open-licence faces, and `/credits/` and
 `/privacy/` both say so. A new game should use the system face and load nothing.
 
