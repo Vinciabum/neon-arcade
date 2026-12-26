@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-26 — "타워크레인 기사" / Tower Crane Operator, Pogl과 just1game.com에 공개
+
+- 운전실 1인칭 3D. 레버 두 개로 흔들리는 짐을 옮겨 현장 3곳, 근무 12일, 이후 자유 근무. 장비 7종, 등급.
+- Pogl version 1 공개: https://pogl.com/ko/@vinciabum/game-6mqywh (gameId `718b3072-e39a-4014-a319-721e28e64d48`). 첫 검사는 `reportStage`에 허용되지 않은 단계 이름을 넘겨 반려됐다. 쓸 수 있는 값은 loading, assets, graphics, room, playing 뿐이다.
+- 사이트: https://just1game.com/games/tower-crane-operator/ (커밋 614d1bf). 3D 게임이 둘이 되어 홈·소개·크레딧·README의 "예외는 하나" 문구와 Night Shift Rules 설명 한 줄을 고쳤다.
+- 확인(Playwright, Mac GPU): 두 공개 페이지 모두 세 가지 화면 크기에서 첫 근무까지 오류 0. 사이트의 게임 파일을 바로 열면 시작 버튼까지 0.32~0.44초. 로컬 자동 플레이로 12일 전부 통과. 하트를 다 잃으면 다시 하기, 장비 구매(흔들림 억제기)와 다음 근무 유지도 확인.
+- `npm test` 251개 통과. `npm run verify`는 **불합격**(5.9fps, 기준 50): 검사 브라우저가 CPU로 그려서다. `--use-angle=metal` 사본은 120fps로 통과. 게이트는 고치지 않았다.
+- 남은 경고(Pogl, 막지는 않음): 플레이 준비 신호 뒤 셰이더 2개를 새로 만든다. 레버 이름표가 자기 칸보다 넓다.
+- 원본: `~/projects/pogl-ports/tower-crane/`, `tower-crane-src/`(영어판은 `web/build.mjs`가 `play/`에 쓴다).
+- 확인 못 함: 실제 폰의 속도와 조작, 소리, 로그인 상태의 Pogl 저장, Studio의 imported/Remix 설정.
+- 배포 설정(커밋 f2b2086): 저장소 전체 대신 방문자에게 필요한 파일만 올린다. 새 최상위 페이지를 만들면 `deploy.yml`의 복사 목록에 더한다.
+
+---
+
 ## 2026-12-25 (5) — just1game.com: "Night Shift Rules" 배포, Pogl 첫 화면 단축
 
 - https://just1game.com/games/night-shift-rules/ 배포(커밋 b622131). Pogl "새벽 편의점 근무수칙"의 영어판. 처음으로 three.js(MIT)와 모델·그림·소리 파일을 쓰는 게임이라 홈·소개·문의·크레딧·README 문구를 고쳤다.
