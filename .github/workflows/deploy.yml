@@ -72,11 +72,27 @@ jobs:
             ! grep -q "adsbygoogle" 404.html
           fi
 
+      # 저장소를 통째로 올리면 작업 기록·빌드 스크립트·node_modules 까지 사이트 주소로
+      # 열린다. 방문자가 쓰는 것만 골라 담는다. 새 최상위 페이지를 만들면 여기에 더한다.
+      - name: Collect public files
+        run: |
+          mkdir _site
+          cp index.html 404.html sitemap.xml robots.txt llms.txt CNAME _site/
+          if [ -f ads.txt ]; then cp ads.txt _site/; fi
+          cp -R about assets contact credits games notes play privacy _site/
+          # sitemap 에 있는 주소가 하나라도 빠졌으면 배포하지 않는다.
+          for u in $(grep -o '<loc>[^<]*' sitemap.xml | sed 's|<loc>https://just1game.com/||'); do
+            case "$u" in */) u="${u}index.html" ;; esac
+            test -f "_site/$u" || { echo "missing from _site: $u"; exit 1; }
+          done
+          test ! -e _site/PROGRESS.md
+          test ! -e _site/node_modules
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     needs: build
