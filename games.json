@@ -1399,7 +1399,74 @@
     "notes": [
       "The idea came from a kind of Korean internet horror story written as a list of workplace rules. Each rule is ordinary until one of them is not. A shop counter suits that well, because the job already is a set of rules: check the ID, count the change, refill the shelf. The strange rules sit in the same list and are followed with the same buttons, so the ordinary work never stops while you wonder about the person in front of you.",
       "Most of the checking happens on the CCTV screen instead of on the customer. What a person looks like at the counter and what the camera shows can disagree, and only one of them is safe to act on. That makes looking a decision that costs time, with someone waiting, rather than something you do by default.",
-      "This is the first game here in full 3D. The shop, the people and the products were modelled for it in Blender, and the light in the shop was calculated there and stored as a picture, so a phone does not have to work out any shadows while you play. It is drawn with three.js, an open-source library, which makes it the one game on this site that is more than a single file."
+      "This is the first game here in full 3D. The shop, the people and the products were modelled for it in Blender, and the light in the shop was calculated there and stored as a picture, so a phone does not have to work out any shadows while you play. It is drawn with three.js, an open-source library, which is why it is more than a single file, unlike most games on this site."
+    ]
+  },
+  {
+    "slug": "tower-crane-operator",
+    "title": "Tower Crane Operator",
+    "tagline": "Sit in the cab of a tower crane and swing whole rooms into place, one floor at a time.",
+    "description": "Drive a 3D tower crane from the cab. Work two levers, calm the swinging load, stop for gusts, and build three sites up to a 100-metre tower over Seoul.",
+    "tag": "3D",
+    "genreTerm": "tower crane simulator game",
+    "controls": {
+      "keyboard": "A and D turn the crane, W and S move the hook out and in, the up and down arrows work the rope, and V changes the view.",
+      "touch": "Left lever turns and reaches, right lever winds the rope. You can use both at once, and drag the view to look around."
+    },
+    "howToPlay": [
+      "Lower the hook over the load in the yard and hold still while the crew hooks it up.",
+      "Wind the rope in until the load is higher than everything between you and the building.",
+      "Turn the crane and move the hook until you are over the frame, then let go and wait for the swing to die down.",
+      "Lower the load gently. The closer to the centre of the frame it lands, the more it pays.",
+      "Hitting something costs a safety heart. Lose them all and the day stops. Finish the day to get paid and buy equipment."
+    ],
+    "tips": [
+      "Start letting go before you arrive. The load keeps moving after the crane stops, and more so on a long rope.",
+      "When the siren sounds, take your hands off both levers until the gust has passed. Moving during a gust costs a heart.",
+      "Change the view for the last few metres. The one from beside the load shows its height, and the small screen looks straight down."
+    ],
+    "mechanics": {
+      "input": "steer-free",
+      "goal": "land-close",
+      "failure": "collision",
+      "world": "free-arena"
+    },
+    "faq": [
+      {
+        "q": "How long is the game?",
+        "a": "There are twelve working days across three sites: a 4-floor villa, a 12-floor apartment block and a 100-metre tower. After the twelfth day an endless free work mode opens, where you see how high you can build before your hearts run out."
+      },
+      {
+        "q": "How do I stop the load from swinging?",
+        "a": "Use small, smooth movements and let go of the lever early. If it is already swinging, leave the levers alone and it will settle. A swing damper and smoother gears can be bought with the money you earn."
+      },
+      {
+        "q": "What happens when I run out of hearts?",
+        "a": "The foreman stops work for the day and you try that day again. Money, equipment and finished buildings from earlier days stay."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser at the end of each day. Clearing this site’s browser data erases it, and it does not follow you to another device."
+      },
+      {
+        "q": "Is this a realistic crane simulator?",
+        "a": "The swing of the load, the wind and the two levers behave the way you would expect from a real crane, but it is a game: the days are short, the crane is quick, and some of the cargo is silly. It is not training material."
+      }
+    ],
+    "releasedAt": "2026-12-26",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 9000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "A tower crane is two levers and a long rope, and the rope is the hard part. The crane does what you tell it at once and the load does it a moment later. The game is built on that delay: the load is a pendulum with its own speed, so stopping the crane is what starts the swing. Taking your hand off the lever at the right time matters more than steering well.",
+      "Judging depth from the cab is difficult, so three things are there to help with it: a beam of light standing on the spot where the load belongs, a small screen that looks straight down the rope, and a second view from beside the load. The foreman on the radio also tells you which way to go, because that is what a real operator relies on when the hook is out of sight.",
+      "Whatever you finish stays. The villa from the first site is still in the city when you are working on the apartments, and both are there when you move on to the tower. The crane, the buildings and the loads were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
   }
 ]

@@ -9,7 +9,7 @@ Every game is built in-house, almost all with nothing but vanilla JavaScript and
 |---|---|
 | `games.json` | Single source of truth for all game metadata |
 | `content/notes/` | Dev-note articles — `index.json` for metadata, one HTML fragment per post |
-| `play/<slug>.html` | The game itself (`noindex`). Self-contained, except `night-shift-rules`, which has a data folder |
+| `play/<slug>.html` | The game itself (`noindex`). Self-contained, except `night-shift-rules` and `tower-crane-operator`, which have a data folder |
 | `templates/` | Page templates |
 | `build.js` | Static site generator + validation gates |
 | `tools/` | Path rules, validation, rendering, thumbnail capture |
@@ -62,9 +62,9 @@ with a description outside the 70–170 character range the output SEO gate enfo
 
 ## Third-party assets
 
-**There is one: three.js** (MIT), used by `play/night-shift-rules/`, with its licence next to it and an
-entry on `/credits/`. That game also has its own 3D models, textures and sound files, all made for it;
-its source is kept outside this repository. Everything else served from this domain is original work:
+**There is one: three.js** (MIT), used by `play/night-shift-rules/` and `play/tower-crane-operator/`, with its
+licence next to each and an entry on `/credits/`. Those games also have their own 3D models, textures and
+sound files, all made for them; their source is kept outside this repository. Everything else served from this domain is original work:
 
 - Other game graphics are drawn at runtime in canvas code, or are SVG files drawn for this site
   (`jumper.svg`, `cactus.svg`, `coin.svg`), or are inline base64 SVG data URIs.

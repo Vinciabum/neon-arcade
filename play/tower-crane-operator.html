@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tower Crane Operator</title>
+<style>
+:root{--ink:#1b2024;--paper:#f4f1e8;--go:#f2b21b;--ok:#12805a;--red:#cf3b2a;--dark:rgba(15,20,24,.78)}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;font-family:var(--pogl-font,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif);background:#27405a;color:#fff;word-break:keep-all}
+#game{position:fixed;inset:0;width:100vw;height:100dvh;display:block;outline:none}
+#shade{position:fixed;inset:0;pointer-events:none;background:#10181f;opacity:1;transition:opacity .45s}
+#ui{position:fixed;inset:0;z-index:2;pointer-events:none;--top:calc(env(safe-area-inset-top,0px) + 54px);--bot:calc(env(safe-area-inset-bottom,0px) + 14px);--st:132px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hide{display:none!important}
+.hud{position:absolute;top:var(--top);left:12px;right:12px;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgba(0,0,0,.75)}
+.hud b{font-size:18px;font-weight:700;display:block;line-height:1.2}.hud small{font-size:14px;font-weight:600;display:block;margin-top:3px}
+.right{text-align:right;font-weight:700;font-size:17px}
+.wind{display:flex;align-items:center;gap:7px;background:var(--dark);border-radius:8px;padding:6px 10px;text-shadow:none}.wind b{font-size:16px;white-space:nowrap}
+.wind i{width:16px;height:16px;background:var(--go);clip-path:polygon(50% 0,92% 100%,50% 74%,8% 100%)}
+.wind.hot{background:var(--red)}.wind.hot i{background:#fff}
+.lives{display:flex;gap:4px;justify-content:flex-end;margin-top:6px}
+.lives i{width:20px;height:17px;background:rgba(255,255,255,.3);clip-path:path("M10 17 1.6 8.4C-2 4.2 4-2.4 10 3c6-5.400 12 1.200 8.400 5.400z")}.lives i.on{background:#ff5a45}
+.pip{position:absolute;right:12px;top:calc(var(--top) + 56px);width:116px;height:116px;border:2px solid #14191d;outline:1px solid rgba(255,255,255,.45);border-radius:6px;box-sizing:border-box}
+.radio{position:absolute;left:12px;top:calc(var(--top) + 60px);max-width:calc(100% - 156px);width:max-content;box-sizing:border-box;background:var(--dark);border-radius:8px;padding:9px 13px;font-size:17px;font-weight:700;line-height:1.35}
+.toast{position:absolute;left:0;right:0;top:36%;text-align:center;font-weight:800;font-size:34px;text-shadow:0 2px 12px rgba(0,0,0,.7);opacity:0;pointer-events:none}
+.toast.on{animation:pop 1.5s both}.toast.p0{color:#ffe15a}.toast.p1{color:#9df5c3}.toast.bad{color:#ff8a78}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}12%{opacity:1;transform:scale(1.08)}20%{transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.meter{position:absolute;left:50%;top:calc(36% + 52px);width:150px;height:10px;margin-left:-75px;border-radius:5px;background:var(--dark);overflow:hidden}.meter i{display:block;height:100%;background:var(--go);transform-origin:0 0}
+.alarm{position:absolute;left:12px;right:12px;top:calc(var(--top) + 184px);max-width:420px;margin:0 auto;background:var(--red);border-radius:8px;padding:12px 14px;font-size:19px;font-weight:800;text-align:center;box-sizing:border-box;animation:sir .5s infinite alternate}@keyframes sir{to{background:#8e1f14}}
+.say{position:absolute;padding:9px 13px;border-radius:13px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;transform:translate(-50%,-100%);white-space:nowrap}
+.pad{position:absolute;left:12px;right:12px;bottom:var(--bot);display:flex;justify-content:space-between;align-items:flex-end}
+.stick{position:relative;width:var(--st);height:var(--st);border-radius:50%;background:rgba(15,20,24,.42);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+.sr{width:calc(var(--st)*.62);border-radius:60px}
+.knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#4a545c,#171c20 70%);box-shadow:0 5px 12px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.25)}
+.stick span{position:absolute;left:-10px;right:-10px;top:-24px;text-align:center;font-size:14px;font-weight:700;text-shadow:0 1px 5px #000;pointer-events:none}
+.ar{position:absolute;width:18px;height:12px;background:rgba(255,255,255,.75);clip-path:polygon(50% 0,100% 100%,0 100%);left:50%;top:50%;margin:-6px -9px}
+.ar.u{transform:translateY(calc(var(--st)*-.4))}.ar.d{transform:translateY(calc(var(--st)*.4)) rotate(180deg)}.ar.l{transform:translateX(calc(var(--st)*-.4)) rotate(-90deg)}.ar.r{transform:translateX(calc(var(--st)*.4)) rotate(90deg)}
+.stick[data-g=u] .u,.stick[data-g=d] .d,.stick[data-g=l] .l,.stick[data-g=r] .r{background:var(--go);width:32px;height:22px;margin:-11px -16px;animation:bl .5s infinite alternate}@keyframes bl{to{opacity:.35}}
+.mid{display:flex;gap:8px;padding-bottom:4px}.chip{min-height:48px;min-width:58px;border-radius:8px;background:var(--dark);font-weight:700;font-size:15px;padding:0 8px}
+.chip:active,.big:active{transform:scale(.97)}
+.modal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--top) + 4px) 16px var(--bot);background:rgba(12,18,24,.5);pointer-events:auto;box-sizing:border-box}
+.modal.low{align-items:flex-end;background:linear-gradient(transparent 35%,rgba(12,18,24,.6))}
+.sheet{position:relative;width:100%;max-width:410px;max-height:100%;overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border-radius:8px;padding:22px 20px 18px;box-sizing:border-box}
+.sheet h2{margin:0;font-size:27px;line-height:1.2}.sheet h3{margin:16px 0 0;font-size:18px}.sheet p{margin:8px 0 0;font-size:16px;line-height:1.45}.sheet .small{margin:0 0 4px;font-size:15px;font-weight:700;color:#5b5f5c}.sheet .body{font-size:18px;line-height:1.5}.by{text-align:right;font-weight:700}
+.big{display:block;width:100%;min-height:54px;margin-top:14px;border-radius:8px;background:var(--go);color:var(--ink);font-weight:800;font-size:18px}
+.big.sub{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;margin-top:10px}.big[disabled]{opacity:.7}
+.stay{position:sticky;bottom:-18px;background:var(--paper);padding-bottom:18px;margin-bottom:-18px}button.stay{background:var(--go);bottom:0;margin-bottom:0;padding:0}
+.rows{margin-top:12px;display:grid;gap:6px;font-size:17px;font-variant-numeric:tabular-nums}.rows div{display:flex;justify-content:space-between;gap:12px}.rows .sum{border-top:2px solid var(--ink);padding-top:8px;font-weight:800;font-size:20px}
+.grade{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:17px;font-weight:700}.grade b{font-size:42px;line-height:1}
+.g4{color:#a86400}.g3{color:var(--ok)}.g2{color:#2f6594}.g1{color:var(--red)}
+.up{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #d5cfbf;font-size:15px;line-height:1.35}.ups h3{margin-bottom:8px}.up b{display:block;font-size:16px}.up button{min-height:46px;min-width:104px;border-radius:7px;background:var(--ok);color:#fff;font-weight:700;padding:0 8px;font-size:15px;white-space:nowrap}.up button[disabled]{background:#dcd6c6;color:#5d594d}
+.nights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.nights button{min-height:50px;padding:0 12px;border-radius:7px;background:#e3dccb;color:var(--ink);font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;text-align:left}.nights button[disabled]{opacity:.4}.nights i{font-style:normal;font-weight:800}
+.titlebox{position:absolute;inset:0;padding:calc(var(--top) + 10px) 20px calc(var(--bot) + 8px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:auto;max-width:460px;margin:0 auto;box-sizing:border-box}
+.titlebox h1{margin:0;font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(20,30,50,.55)}.titlebox p{margin:10px 0 0;font-size:18px;font-weight:600;line-height:1.4;text-shadow:0 1px 10px rgba(20,30,50,.8)}
+.titlebox .meta{display:flex;justify-content:space-between;font-weight:700;font-size:16px;text-shadow:0 1px 8px #000}.titlebox .big.sub{background:var(--dark)}.titlebox .note{font-size:14px;text-align:center}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+#ui.modal-on .pad,#ui.modal-on .radio,#ui.modal-on .say,#ui.modal-on .pip,#ui.modal-on .hud,#ui.modal-on .meter,#ui.modal-on .alarm{visibility:hidden}
+@media (pointer:coarse){.keys{display:none}}
+@media (max-width:374px){#ui{--st:118px}.pip{width:100px;height:100px}.radio{max-width:calc(100% - 138px);font-size:16px}.chip{min-width:50px;padding:0 5px}}
+@media (min-width:760px) and (min-height:560px){.pip{width:190px;height:190px}.radio{max-width:420px}.alarm{top:calc(var(--top) + 60px)}#ui{--st:150px}}
+@media (orientation:landscape) and (max-height:520px){#ui{--top:calc(env(safe-area-inset-top,0px) + 12px);--st:122px}.alarm{top:calc(var(--top) + 50px)}.titlebox{margin:0}.titlebox h1{font-size:34px}.toast{top:26%}.meter{top:calc(26% + 48px)}.modal.low{align-items:center}}
+/* 영어판·사이트 전용 */
+html,body{word-break:normal;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#boot{z-index:1;--top:56px;--bot:14px}.load{display:none}
+#mute{position:fixed;z-index:3;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;min-height:44px;padding:0 10px;font-size:14px;font-weight:600;opacity:.85;text-shadow:0 1px 6px #000}
+.titlebox .big.sub{padding:0 6px}
+@media (orientation:landscape) and (max-height:520px){#mute{right:auto;left:calc(50% + 58px)}#boot{--top:14px}}
+/* 종이(지시·결과)가 떠 있는 동안은 소리 버튼을 숨긴다: 가로 화면에서 겹친다 */
+#ui.modal-on~#mute{visibility:hidden}
+/* 사이트의 게임 틀은 폰에서 240px 안팎, 가로로 들면 141px까지 줄어든다. 틀 안에서 좁으면 전체 화면으로 열게 한다 */
+#tiny{display:none}
+@media (max-width:299px){.framed #tiny{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px;background:#1b2a38;color:#fff;font-size:16px;font-weight:600;line-height:1.35;text-align:center}#tiny p{margin:0}#tiny a{display:grid;place-items:center;min-height:52px;padding:4px 8px;border-radius:8px;background:var(--go);color:var(--ink);text-decoration:none}}
+</style>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://just1game.com/games/tower-crane-operator/">
+<script defer src="tower-crane-operator/assets.js"></script>
+<script defer src="tower-crane-operator/game.js"></script>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<div id="shade"></div>
+<div id="boot" class="titlebox"><div><h1>Tower Crane Operator</h1><p>A cab a hundred metres up, and two levers</p></div><p class="note">Climbing the ladder</p></div>
+<div id="ui"></div>
+<button id="mute" type="button"></button>
+<div id="tiny"><p>This game needs more room</p><a href="tower-crane-operator.html" target="_top">Play full screen</a></div>
+</body>
+</html>
