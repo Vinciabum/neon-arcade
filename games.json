@@ -1617,5 +1617,72 @@
       "A real excavator needs four lever movements at once, which is a lot to ask of two thumbs. So the usual controls ask for one thing, where the bucket should go, and the game works out how the boom and the arm have to bend to get it there. One button then runs the whole scoop. The four-lever version is still in the settings for anyone who wants it.",
       "Several jobs end with water, because water is an honest judge. It runs over the same ground you dug, so it follows your ditch and fills your pond to the shape you gave it. The three excavators, the village and the things buried in it were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "hillside-mail-carrier",
+    "title": "Hillside Mail Carrier",
+    "tagline": "Ride an old motorbike up a stacked hillside town and throw letters into mailboxes without stopping.",
+    "description": "A 3D motorbike delivery game. Climb the lanes of a Korean hillside town, throw letters into mailboxes on the move and jump off the stairs on the way down.",
+    "tag": "3D",
+    "genreTerm": "mail delivery game",
+    "controls": {
+      "keyboard": "W and S ride and brake, A and D steer. Hold the mouse button or Space to aim and let go to throw. Shift slides, M opens the map, R puts you back on the road and P pauses.",
+      "touch": "Push the stick on the left to ride and steer. Hold Throw to aim, then let go. Slide helps you round tight bends."
+    },
+    "howToPlay": [
+      "Ride towards the next address. The arrow on the blue plate shows the way.",
+      "Hold Throw when an envelope appears over a mailbox. A ring closes on it, and letting go while the ring is small scores a bullseye.",
+      "Keep moving between deliveries. Each throw in a row adds to your chain, and a longer chain pays more.",
+      "Registered letters and parcels go to a person. Stop at the gate, let the bell ring and wait for them to come out.",
+      "Finish the day for up to three stars, then spend your pay on tyres, brakes and better bikes."
+    ],
+    "tips": [
+      "Take plank ramps and staircases at speed. Letters thrown from the air pay more.",
+      "Slide before a hairpin, not in the middle of it, and let go of the button as you face the way out.",
+      "Red and green envelopes are on a timer. Leave the ordinary letters and come back for them."
+    ],
+    "mechanics": {
+      "input": "steer-free",
+      "goal": "clear-board",
+      "failure": "none",
+      "world": "free-arena"
+    },
+    "faq": [
+      {
+        "q": "How many days are there?",
+        "a": "Twelve, running from one spring to the next. Each adds something new, such as a dog that chases you, a power cut, rain or snow. After the last one, a daily route and a free ride stay open."
+      },
+      {
+        "q": "Can I fail a day?",
+        "a": "No. A missed letter comes back to your bag, and a late one can still be delivered. Being slow or careless costs you stars and pay, but never the whole day."
+      },
+      {
+        "q": "What can I buy with my pay?",
+        "a": "Two more motorbikes, six kinds of parts with several levels between them, and new paint. Tyres matter most on dirt and snow, and the headlight helps on the night of the power cut."
+      },
+      {
+        "q": "What are the spinning stamps?",
+        "a": "Sixteen stamps are hidden around the hill, at the ends of lanes and behind walls. Each one pays a little and fills a space in your album. Some can only be reached with a jump."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser, including letters already delivered in the middle of a day. Clearing this site’s browser data erases it, and it does not follow you to another device."
+      }
+    ],
+    "releasedAt": "2026-12-27",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "Delivering mail is mostly stopping, and stopping is the dull part of riding a motorbike. So ordinary letters here are thrown. You hold the button, a ring closes on the mailbox, and you let go without touching the brake. Registered letters and parcels still have to be handed over, which makes a stop feel like a visit and not a chore.",
+      "The town is one hill with a road that winds up it, lanes that cut across and staircases that drop straight down. Going up you follow the bends, and coming down you can fly off the steps. Because houses, walls and slopes are packed so tightly, a small checking program rides to every one of the 219 mailboxes to make sure none of them is blocked.",
+      "People write short things on the letters, and you get to read a line as each one lands. Some of the senders come back on later days, and the last day is about a letter that is thirty years late. The bikes, the people and the animals were modelled for this game in Blender, the houses are built by code, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
