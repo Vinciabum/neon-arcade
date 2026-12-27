@@ -1535,5 +1535,46 @@
       "The hard part of a cleaning game is the last two per cent, when you walk in circles looking for a speck. Two things deal with that. Find dirt lights up whatever is left, and a part that is almost clean finishes itself. What remains is the good bit: choosing where to stand, which nozzle to use, and which part to do next.",
       "Each kind of dirt asks for something different. Dust comes off with anything, moss and rust need a narrow jet, and grease only spreads until you put soap on it. The scooter, the boat, the stone guardian and everything else were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "haenyeo-diver",
+    "title": "Haenyeo: One Breath Dive",
+    "tagline": "Dive on a single breath, gather from the sea floor, and turn back in time.",
+    "description": "A 3D free-diving game set around a Korean island. Hold your breath, pry abalone off the rocks, follow dolphins and surface before the air runs out.",
+    "tag": "3D",
+    "genreTerm": "free diving game",
+    "controls": {
+      "keyboard": "WASD to swim, Shift to dive, Space to rise, E to pick, mouse to look around. Esc rests.",
+      "touch": "Swim with the left circle. Hold the round float to dive, let go to rise, tap Pick beside it. Drag anywhere else to look around."
+    },
+    "howToPlay": [
+      "Hold Dive to go under and swim towards anything that glints on the rocks or the sand.",
+      "Press Pick when you are close. Each kind comes away differently, so watch what the button says.",
+      "For abalone, slip the iron in and wait. Press again when the shaking stops and the shell shines.",
+      "Watch the breath ring at the top. Let go of Dive while there is still enough air for the way up.",
+      "Surfacing moves your catch into the float. Finish the list before sunset and spend the money by the fire."
+    ],
+    "tips": [
+      "Coming up with very little breath left pays more, but blacking out costs you what is in the net.",
+      "Leave the young shellfish alone. The sea remembers, and larger ones start turning up.",
+      "In a current, swim close behind the rocks, where the water is slower."
+    ],
+    "mechanics": { "input": "steer-free", "goal": "collect", "failure": "none", "world": "free-arena" },
+    "faq": [
+      { "q": "What is a haenyeo?", "a": "Haenyeo are the women divers of Jeju Island in Korea. They gather shellfish and seaweed from the sea floor on one held breath, without air tanks." },
+      { "q": "What happens if I run out of breath?", "a": "The other divers pull you up and you lose what was in your net. Anything already stored in the float is safe, and the day carries on." },
+      { "q": "Is there anything to do after the last dive?", "a": "Yes. After the twelfth dive a new tide opens every day, with its own place, light and list. You can also go back to earlier days for more stars." }
+    ],
+    "releasedAt": "2026-12-27",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": { "gamedistribution": null, "gamepix": null, "crazygames": null },
+    "notes": [
+      "The whole game hangs on one decision: go for one more shell, or turn back. So the breath ring sits at the top centre of the screen, where it can be read without looking away from the diver, and the price of a catch goes up when you surface with little air left. The careful way and the greedy way both finish a day; they just earn different stars.",
+      "Every catch has its own small action. Conches come straight off, seaweed is cut by holding, an octopus has to be pulled out with quick taps, and abalone clamp down if you rush them. Abalone are the heart of it: waiting on the sea floor while your breath runs down is the whole idea in one small action.",
+      "The diver, the sea floor, the animals and the village were modelled for this game in Blender, and the light patterns, the surface seen from below and the glow of the night sea are shaders. It runs on three.js, an open-source library, and the sounds are synthesised."
+    ]
   }
 ]
