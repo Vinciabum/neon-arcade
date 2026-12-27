@@ -62,7 +62,7 @@ with a description outside the 70–170 character range the output SEO gate enfo
 
 ## Third-party assets
 
-**There is one: three.js** (MIT), used by `play/night-shift-rules/` and `play/tower-crane-operator/`, with its
+**There is one: three.js** (MIT), used by `play/night-shift-rules/`, `play/tower-crane-operator/` and `play/pressure-wash-alley/`, with its
 licence next to each and an entry on `/credits/`. Those games also have their own 3D models, textures and
 sound files, all made for them; their source is kept outside this repository. Everything else served from this domain is original work:
 

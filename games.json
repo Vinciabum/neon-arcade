@@ -1468,5 +1468,72 @@
       "Judging depth from the cab is difficult, so three things are there to help with it: a beam of light standing on the spot where the load belongs, a small screen that looks straight down the rope, and a second view from beside the load. The foreman on the radio also tells you which way to go, because that is what a real operator relies on when the hook is out of sight.",
       "Whatever you finish stays. The villa from the first site is still in the city when you are working on the apartments, and both are there when you move on to the tower. The crane, the buildings and the loads were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "pressure-wash-alley",
+    "title": "Pressure Wash Alley",
+    "tagline": "Blast years of grime off scooters, a fishing boat and a stone guardian, and find your grandfather’s stamps underneath.",
+    "description": "A 3D pressure washing game. Walk around twelve grimy things, peel off mud, moss, rust and grease with a jet of water, and buy better pumps and nozzles.",
+    "tag": "3D",
+    "genreTerm": "pressure washing game",
+    "controls": {
+      "keyboard": "Aim with the mouse and hold to spray. A and D walk around, W and S change height, the wheel moves you closer, 1 to 4 pick a nozzle, F is soap and Q shows the dirt that is left.",
+      "touch": "Rub the screen to spray where your finger is. The stick on the left walks you around and up, and two fingers move you closer or further away."
+    },
+    "howToPlay": [
+      "Hold and rub to spray. The jet turns by itself to suit the way you are moving.",
+      "Walk all the way around. Dirt hides on the far side, under the seat and on the roof.",
+      "Match the nozzle to the dirt: moss and rust need the narrow jet, and grease needs soap first and then a rinse.",
+      "When a part is nearly clean, the last specks come off by themselves and you get paid for it.",
+      "Finish the job to watch it clean itself again in fast rewind, then spend the money on equipment."
+    ],
+    "tips": [
+      "Press Find dirt before you go looking. Everything you missed glows for a moment.",
+      "Stand closer for moss and rust, and step back for ordinary dust. The jet is stronger near the nozzle and wider far away.",
+      "Spray the pigeon before it settles. There is a small reward, and a mess if you ignore it."
+    ],
+    "mechanics": {
+      "input": "drag-object",
+      "goal": "mend",
+      "failure": "none",
+      "world": "free-arena"
+    },
+    "faq": [
+      {
+        "q": "How many things are there to clean?",
+        "a": "Twelve, in three places: a yard, a pier and the country over the hill. They go from a delivery scooter to a lighthouse and a steam engine. After the twelfth, a new job opens every day."
+      },
+      {
+        "q": "Can I lose?",
+        "a": "No. There is a clock, but it only decides how many stars and how much bonus you get. You can take as long as you like."
+      },
+      {
+        "q": "What are the stamps?",
+        "a": "Your grandfather washed all of these things before you and left his stamp on each one. It is somewhere under the dirt. Finding it adds a page to the stamp book."
+      },
+      {
+        "q": "Can I stop in the middle of a job?",
+        "a": "Yes. The parts you have finished stay clean when you come back. A part you only half cleaned gets dirty again."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser. Clearing this site’s browser data erases it, and it does not follow you to another device."
+      }
+    ],
+    "releasedAt": "2026-12-27",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 9000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "Cleaning something dirty is satisfying because you can see exactly what you did. So the dirt here is not a picture that fades out. Every spot on every object remembers how much is left on it, the water takes it off where it lands, and the clean colour underneath was there from the start. That is also why the end of each job can be played back: the game knows the order in which you cleaned it.",
+      "The hard part of a cleaning game is the last two per cent, when you walk in circles looking for a speck. Two things deal with that. Find dirt lights up whatever is left, and a part that is almost clean finishes itself. What remains is the good bit: choosing where to stand, which nozzle to use, and which part to do next.",
+      "Each kind of dirt asks for something different. Dust comes off with anything, moss and rust need a narrow jet, and grease only spreads until you put soap on it. The scooter, the boat, the stone guardian and everything else were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
