@@ -1684,5 +1684,72 @@
       "The town is one hill with a road that winds up it, lanes that cut across and staircases that drop straight down. Going up you follow the bends, and coming down you can fly off the steps. Because houses, walls and slopes are packed so tightly, a small checking program rides to every one of the 219 mailboxes to make sure none of them is blocked.",
       "People write short things on the letters, and you get to read a line as each one lands. Some of the senders come back on later days, and the last day is about a letter that is thirty years late. The bikes, the people and the animals were modelled for this game in Blender, the houses are built by code, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "demolition-crew",
+    "title": "Demolition Crew",
+    "tagline": "Work out which way a building wants to fall, take out the right pillars, and bring it down without scratching the house next door.",
+    "description": "A 3D demolition game with real structural physics. Bring down twelve old buildings with a wrecking ball, cutter, timed charges, cable and claw, and spare the neighbours.",
+    "tag": "3D",
+    "genreTerm": "demolition game",
+    "controls": {
+      "keyboard": "Pick a tool with 1 to 5. Drag back and release to swing the ball, hold to cut, click to place a charge. Drag empty ground to look around, scroll to zoom, V shows the structure, Space fires the charges or reels the cable, and R rebuilds.",
+      "touch": "Tap a tool, then use it on the building: pull back and let go for the ball, hold for the cutter, tap for a charge. Drag empty ground to look around and pinch to zoom."
+    },
+    "howToPlay": [
+      "Look for what is holding the building up. Structure view paints the hardest-working pillars red.",
+      "Pick a tool and use it on the building. The ball knocks, the cutter removes one pillar quietly, and charges go off in the order you set.",
+      "Everything has to end up below the yellow tape line.",
+      "Keep the rubble off whatever you were asked to protect, such as a row of clay jars, a bus stop or an old tree.",
+      "Watch the collapse again from three angles, collect your fee, and spend it on heavier balls, more charges and safety nets."
+    ],
+    "tips": [
+      "A building falls toward the side you weaken first. Leave the pillars on the far side alone and they act as a hinge.",
+      "Tap a charge again to delay it. Middle first and edges later folds a building in on itself.",
+      "A swing that goes wrong costs nothing but the attempt. Rebuild puts the whole site back at once."
+    ],
+    "mechanics": {
+      "input": "aim-and-release",
+      "goal": "destroy",
+      "failure": "collision",
+      "world": "free-arena"
+    },
+    "faq": [
+      {
+        "q": "How many buildings are there?",
+        "a": "Twelve, in four places: a back lane, an old factory district, a seaside fairground and the city centre. They go from a leaning wall to a department store with a sign tower on the roof. After the twelfth there is a new building every day and a free yard."
+      },
+      {
+        "q": "How do I get three stars?",
+        "a": "One star is for getting everything below the line, one for leaving the things you were told to protect unharmed, and one for using no more tools than the number shown at the top."
+      },
+      {
+        "q": "Can I fail a job?",
+        "a": "Yes. If something you must protect is wrecked, or you run out of tools with the building still standing, you rebuild the site and try again. There is no waiting and no charge."
+      },
+      {
+        "q": "Is my progress saved?",
+        "a": "Yes, in your browser on this device. If you leave in the middle of a job, that job starts again from the beginning when you come back."
+      },
+      {
+        "q": "Does it work on a phone?",
+        "a": "Yes. It plays in portrait with one thumb, and two fingers turn and zoom the view."
+      }
+    ],
+    "releasedAt": "2026-12-27",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "Nothing here is a canned animation. Each building is made of separate walls, slabs, beams and pillars, held together by joints that break when they carry too much. Take away a support and the load moves to its neighbours, and if they cannot hold it the building starts to lean by itself.",
+      "The physics was written for this game. Pieces that are still joined move together as one body, which is what lets a whole apartment block tip over on a phone, and they only split into separate pieces when a joint gives way. The game slows down once in each collapse, at the moment the building starts to go.",
+      "The buildings, street furniture and vehicles were modelled in Blender and drawn with three.js. Outside walls and inside walls have different surfaces, so when a block opens up you see the wallpaper of the rooms."
+    ]
   }
 ]
