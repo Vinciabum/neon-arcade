@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-27 — "고압세척 기사" / Pressure Wash Alley, Pogl과 just1game.com에 공개
+
+- 1인칭 3D 고압세척. 배달 스쿠터부터 대왕문어까지 3개 구역 의뢰 12건, 이후 매일 바뀌는 의뢰. 노즐 4종, 거품, 남은 때 찾기, 숨은 도장, 비둘기, 되감기 영상, 별점, 장비 강화 8종.
+- Pogl version 1 공개: https://pogl.com/ko/@vinciabum/game-np9bpd (gameId `0f02d776-8854-443e-a7ce-b3343819216a`). 공개 요청은 시간 초과로 끊겼지만 실제로는 처리됐다. 다시 보내기 전에 `list_games`로 상태를 본다.
+- 사이트: https://just1game.com/games/pressure-wash-alley/ (커밋 c9cd8f7). 3D 게임이 셋이 되어 `build.js`와 README의 문구를 고쳤다. 게이트는 그대로다.
+- 확인(Playwright, Mac GPU): 두 공개 페이지 모두 세 가지 화면 크기에서 첫 의뢰 시작까지 오류 0. 사이트의 게임 파일을 바로 열면 시작 버튼까지 0.44~0.97초. 로컬 자동 플레이로 12건 전부 완료, 터치와 마우스 조작, 이어하기, 일일 의뢰 확인.
+- `npm test` 251개 통과. `npm run verify`는 **불합격**(9.5fps, 기준 50): 검사 브라우저가 CPU로 그려서다. `--use-angle=metal` 사본은 119.9fps로 통과.
+- 남은 경고(Pogl, 막지는 않음): 시작 뒤 셰이더 1개를 새로 만든다. "걷기·높이" 글자가 자기 칸보다 넓다(화면에서 잘리지는 않음). `ding` 소리가 없다는 경고는 오탐이다(`ding1`~`ding4`를 번호로 부른다).
+- 원본: `~/projects/pogl-ports/wash/`, `wash-src/`(영어판은 `web/build.mjs`가 `play/`에 쓴다).
+- 확인 못 함: 실제 폰의 속도와 조작, 소리, 로그인 상태의 Pogl 저장, Studio의 imported/Remix 설정.
+
+---
+
 ## 2026-12-26 — "타워크레인 기사" / Tower Crane Operator, Pogl과 just1game.com에 공개
 
 - 운전실 1인칭 3D. 레버 두 개로 흔들리는 짐을 옮겨 현장 3곳, 근무 12일, 이후 자유 근무. 장비 7종, 등급.
