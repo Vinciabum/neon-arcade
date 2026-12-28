@@ -4,7 +4,7 @@
 
 ---
 
-## 2026-12-28 — 3D 게임 다섯 개 추가: Pogl 다섯, just1game.com 넷
+## 2026-12-28 — 3D 게임 다섯 개 추가: Pogl과 just1game.com 둘 다
 
 | 게임 | Pogl | just1game.com | 커밋 |
 |---|---|---|---|
@@ -12,12 +12,12 @@
 | 굴착기 기사 / Village Excavator | game-sgcymz (`535d2a68-c26c-42ea-90a3-a9e46ff2a2c0`) | village-excavator | 4c5a1aa |
 | 산동네 집배원 / Hillside Mail Carrier | game-97zvwj (`f6fcaa1d-b685-4636-acd5-c7b334f3a554`) | hillside-mail-carrier | 93460e7 |
 | 건물 철거 기사 / Demolition Crew | game-29779a (`06b605b2-68e9-4b5b-9750-d9bd1df10fc6`, version 2) | demolition-crew | 2c74cca, 775937f |
-| 대게잡이 선장 / Snow Crab Boat | game-uz68kq (`29dc6c97-60a9-4267-8e2f-aaa5e07b6743`) | **등록 안 함** | 없음 |
+| 대게잡이 선장 / Snow Crab Boat | game-uz68kq (`29dc6c97-60a9-4267-8e2f-aaa5e07b6743`) | snow-crab-boat | ee02526 |
 
 - Pogl 주소는 `https://pogl.com/ko/@vinciabum/<game-…>`, 사이트 주소는 `https://just1game.com/games/<slug>/`.
-- Snow Crab Boat 보류 이유: 중복 게이트가 haenyeo-diver와 네 축이 모두 같다고 막는다. 실제 조작에 맞는 input 값이 `tools/mechanics.js`에 없다. 값을 새로 넣을지는 Jayden이 정한다. 틀린 축 값으로 통과시키지 않는다. 빌드된 파일은 커밋하지 않은 채 `play/snow-crab-boat*`에 있다.
-- 확인(Playwright, Mac GPU): 공개된 아홉 페이지 모두 세 가지 화면 크기에서 시작까지 오류 0. 로컬 자동 플레이로 의뢰를 끝까지 통과.
-- `npm test` 251개 통과. `npm run verify`는 등록한 네 게임 모두 **불합격**: 검사 브라우저가 CPU로 그려 2.1~7.3fps(기준 50)다. `--use-angle=metal` 사본은 약 120fps로 셋이 통과했고, Hillside Mail Carrier는 "반응 없음"으로 불합격이다(검사기가 키를 짧게 누르기만 한다). 실제 터치·마우스 조작으로는 첫날을 끝냈다.
+- `tools/mechanics.js`에 input 값 `hold-in-rhythm`을 더했다(Jayden 승인). Snow Crab Boat가 haenyeo-diver와 네 축이 모두 같게 나왔는데, 실제 조작(파도가 내려갈 때만 줄을 감는다)에 맞는 값이 없었다. 중복 판정 규칙은 그대로다.
+- 확인(Playwright, Mac GPU): 공개된 열 페이지 모두 세 가지 화면 크기에서 시작까지 오류 0. 로컬 자동 플레이로 의뢰를 끝까지 통과.
+- `npm test` 251개 통과. `npm run verify`는 다섯 게임 모두 **불합격**: 검사 브라우저가 CPU로 그려 2.1~10.2fps(기준 50)다. `--use-angle=metal` 사본은 약 120fps로 넷이 통과했고, Hillside Mail Carrier는 "반응 없음"으로 불합격이다(검사기가 키를 짧게 누르기만 한다). 실제 터치·마우스 조작으로는 첫날을 끝냈다.
 - 고친 것: 철거 게임의 안내 상자가 가로 폰 화면을 덮던 문제. 두 곳 모두 고친 판이 올라가 있다.
 - 남은 경고(Pogl 철거, 막지는 않음): `star` 소리 없음(`star1`~`star3`을 번호로 부르는 것으로 보임), 키보드 조작을 검사기가 구분하지 못함, 셰이더 코드를 문구로 봄.
 - 원본: `~/projects/pogl-ports/{haenyeo,excavator,mail,demolition,crab-boat}/`와 각 `-src/`(영어판은 `web/build.mjs`가 `play/`에 쓴다).
