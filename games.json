@@ -1751,5 +1751,64 @@
       "The physics was written for this game. Pieces that are still joined move together as one body, which is what lets a whole apartment block tip over on a phone, and they only split into separate pieces when a joint gives way. The game slows down once in each collapse, at the moment the building starts to go.",
       "The buildings, street furniture and vehicles were modelled in Blender and drawn with three.js. Outside walls and inside walls have different surfaces, so when a block opens up you see the wallpaper of the rooms."
     ]
+  },
+  {
+    "slug": "snow-crab-boat",
+    "title": "Snow Crab Boat",
+    "tagline": "Ride the winter swell, haul up pots full of snow crab and get back to harbor before the dawn auction.",
+    "description": "A 3D crab fishing game. Drop pots by sounder, haul the line in rhythm with the waves, sort the catch on a rolling deck and sell it at a dawn auction.",
+    "tag": "3D",
+    "genreTerm": "crab fishing game",
+    "controls": {
+      "keyboard": "WASD or the arrow keys steer. Space drops pots, hooks buoys and hauls the line while you hold it. Drag with the mouse to look around, and to flick crabs on deck.",
+      "touch": "The wheel on the left steers and sets your speed. The round button on the right does whatever is needed next. On deck, flick each crab with a finger."
+    },
+    "howToPlay": [
+      "Steer over the bright spots on the round sounder and drop your pots there.",
+      "Come back to a buoy, slow down beside it and hook the line.",
+      "Hold the button to haul while the swell drops, and let go while it climbs. The wave strip shows what is coming.",
+      "Flick big males down into the hold, and send females and young crabs back up to the sea. Prime crabs go right, to the tag box.",
+      "Get to harbor before the bell, then call the sale while hands are still up."
+    ],
+    "tips": [
+      "Watch the ring around the haul button. When it reaches the red part, let go, or the line slips and crabs fall out.",
+      "A few whole swells in rhythm pull in extra line each time, so waiting is faster than hauling all the way.",
+      "At the auction the price keeps rising, but the hands go down. Two or three hands left is a good moment to sell."
+    ],
+    "mechanics": {
+      "input": "hold-in-rhythm",
+      "goal": "collect",
+      "failure": "none",
+      "world": "free-arena"
+    },
+    "faq": [
+      {
+        "q": "How many trips are there?",
+        "a": "Twelve, over four stretches of sea. New things turn up as you go: gulls, rocks, fog, dolphins, a stalled boat, a whale, deck ice and three great swells. After the twelfth, a new sea opens every day."
+      },
+      {
+        "q": "Can I lose a trip?",
+        "a": "No. The boat always comes home. Mistakes cost you crabs, a fine or a star, and you can take any trip again."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser. If you leave in the middle of a trip, you go on with the pots you had left. Clearing this site’s browser data erases it."
+      }
+    ],
+    "releasedAt": "2026-12-27",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 4500,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "Everything in this game hangs on one wave. The sea you see, the boat that rides it and the strip at the bottom of the screen all read the same wave formula. When the strip says a drop is coming, the deck really is about to fall. That is why hauling can be played by watching the water, and the strip is there for when you are still learning.",
+      "Hauling asks you to stop, not just to press. Pulling while the boat climbs strains the line until it slips. Pulling while it drops is quick and easy. Sorting changes the pace after that. Females and young crabs have to go back, and keeping one costs a fine at the auction. Keeping to the rules also means a few more crabs on later trips.",
+      "Every few trips adds one thing to deal with, and none of them ends the trip. The boats, the crabs, the harbor and the whale were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]

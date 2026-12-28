@@ -13,6 +13,7 @@ export const AXES = {
     'type-answer',       // 값을 입력한다
     'drag-object',       // 대상을 끌어 옮긴다
     'aim-and-release',   // 당겨서 각도·세기를 잡고 놓는다. 조작이 판 전체에 한 번뿐이다
+    'hold-in-rhythm',    // 주기에 맞춰 누르고 있다가 뗀다. 언제 떼느냐가 조작이다 (Snow Crab Boat: 파도가 내려갈 때만 감는다)
     'tap-anywhere'       // 화면 아무 데나 누른다. 그 자리로 캐릭터가 가서 행동한다 — 이동과 행동이 한 입력이다
   ],
   goal: [
