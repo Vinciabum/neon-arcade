@@ -1973,5 +1973,64 @@
       "Driving between stations could easily turn into waiting, so each run is laid out with something to do or see along the way: a crossing that needs the horn, children waving, a passing train, a view worth a photo. The track, the hills and the bridges are built by code from a short list for each run, and the daily run mixes a new list every day.",
       "A small driving program plays all twelve runs from start to finish to check that every station can be reached on time and every obstacle can be cleared. The people were modelled in Blender, the trains and the landscape are built by code, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "ladder-truck-rescue",
+    "title": "Ladder Truck Rescue",
+    "tagline": "Aim the hose from the top of a ladder truck, read where the fire will spread next, and bring everyone down.",
+    "description": "A 3D firefighting game where the fire really spreads. Work the hose and ladder through twelve calls, from a snack bar awning to a hill temple, and bring people down.",
+    "tag": "3D",
+    "genreTerm": "firefighter game",
+    "controls": {
+      "keyboard": "Hold the mouse button and drag to aim the water. Move the ladder with W, A, S and D or the arrow keys, switch between jet, fog and foam with 1, 2 and 3, press E to send the basket to someone waiting, and F to bring them down.",
+      "touch": "Press and drag on the fire to spray. Use the arrow buttons to move the ladder, tap a nozzle to switch it, and tap a waving person to send the basket over."
+    },
+    "howToPlay": [
+      "Press and hold on the base of the flames. Water cools the wall it hits, and the closer the ladder is, the harder it hits.",
+      "Watch for smoke. A patch that smokes is about to catch, and if you wet it first it will not burn.",
+      "Tap a person waving at a window and the basket moves over to them. Then bring them down to the street.",
+      "Pick the right nozzle: the jet for strong fire, fog for a wide area, foam for live fuse boxes.",
+      "Refill at the hydrant when the tank runs low, and spend your pay on pumps, tanks and heat goggles."
+    ],
+    "tips": [
+      "Fire climbs faster than it moves sideways. Wet the floor above before you finish off the one that is burning.",
+      "A door with glowing edges is short of air. Cool it with fog before you open it, or the fire bursts out.",
+      "Do not spend everything on the biggest flames. A hot gas bottle or a person beside the fire usually comes first."
+    ],
+    "mechanics": {
+      "input": "drag-object",
+      "goal": "destroy",
+      "failure": "timeout",
+      "world": "free-arena"
+    },
+    "faq": [
+      {
+        "q": "How many calls are there?",
+        "a": "Twelve, in four places: a shop street, a block of old flats, a market yard and a temple under a hill. New problems arrive as you go, such as live wiring, gas bottles, shifting wind and sealed rooms. After the twelfth there is a different call every day."
+      },
+      {
+        "q": "How do I get three stars?",
+        "a": "One star is for putting the whole fire out before backup arrives, one for bringing everyone down yourself, and one for keeping enough of the building unburned. The white mark on the building bar shows how much you need."
+      },
+      {
+        "q": "Does anyone get hurt?",
+        "a": "No. If you run out of time, a backup crew finishes the fire and brings out anyone still waiting. You lose stars and can try the call again at once."
+      }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "Each building is covered by a grid of patches, and every patch keeps its own heat, fuel and wetness. Heat passes to the neighbours, faster upward and faster with the wind. That is why a patch smokes before it burns, and why wetting the right wall early saves more than chasing the tallest flames.",
+      "The flames, smoke and steam have no picture files behind them. They are drawn from moving noise patterns, and the three largest clusters of fire cast light on the walls around them, so the street gets darker as you put the fire out.",
+      "We decided early that nobody would be hurt in this game. Running out of time brings a second crew instead of a disaster, and the people and animals you bring down are kept in a rescue book with 24 pages."
+    ]
   }
 ]
