@@ -1810,5 +1810,46 @@
       "Hauling asks you to stop, not just to press. Pulling while the boat climbs strains the line until it slips. Pulling while it drops is quick and easy. Sorting changes the pace after that. Females and young crabs have to go back, and keeping one costs a fine at the auction. Keeping to the rules also means a few more crabs on later trips.",
       "Every few trips adds one thing to deal with, and none of them ends the trip. The boats, the crabs, the harbor and the whale were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "mountain-snowplow",
+    "title": "Mountain Snowplow",
+    "tagline": "Push deep snow off a mountain road before the first bus comes, and watch it curl off the blade into a bank.",
+    "description": "A 3D snowplow game with snow that really piles up. Clear a village street, a mountain pass, a ski resort road and an avalanche before the first bus arrives.",
+    "tag": "3D",
+    "genreTerm": "snowplow game",
+    "controls": {
+      "keyboard": "WASD or the arrow keys drive, Space swings the blade to the other side, E spreads salt, C changes the view, R puts you back on the road and Esc pauses. Drag with the mouse to look around.",
+      "touch": "The left stick drives. The big button on the right swings the blade, and the small one spreads salt on icy roads. Drag the view to look around."
+    },
+    "howToPlay": [
+      "Drive into the snow. It rolls off the blade towards the side the blade leans to.",
+      "Work from the middle of the road outwards, so the snow ends up on the shoulder.",
+      "Turn around and clear the other half. White on the green sign is snow that is still on the road.",
+      "Open the whole road before the first bus, milk truck or ambulance arrives.",
+      "Spend your pay on a wider blade, tire chains, brighter headlights, a stronger engine and more."
+    ],
+    "tips": [
+      "A full blade is heavy. If the engine bogs down and the wheels spin, back up and take a narrower strip.",
+      "Swing the blade when you turn around, so you don't push snow back onto the lane you just cleared.",
+      "On ice, spread salt first and brake early. The truck keeps sliding after you let go."
+    ],
+    "mechanics": { "input": "steer-free", "goal": "clear-board", "failure": "timeout", "world": "free-arena" },
+    "faq": [
+      { "q": "How many roads are there?", "a": "Twelve, spread over a mountain village, a pass, a ski resort road and a tunnel near the top. You drive a 1-ton truck, a dump truck and a rotary snow blower. After the twelfth, a new road opens every day." },
+      { "q": "What happens if I run out of time?", "a": "Being a little late only costs you a star, because the bus waits at the end of the road. If you are very late everyone turns back, and you can start that road again right away." },
+      { "q": "Does the game save my progress?", "a": "Yes, in your own browser, including which stretches you have already cleared in the middle of a job. Clearing this site’s browser data erases it, and it does not follow you to another device." }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": { "gamedistribution": null, "gamepix": null, "crazygames": null },
+    "notes": [
+      "The snow is a grid of heights laid over the whole map. The blade scrapes up what it passes through, carries it along its length and drops it off the trailing end, so the bank at the roadside is made of the snow you pushed there. A loaded blade slows the engine and makes the back wheels slip, which is why a narrow strip is often faster than a full one.",
+      "The time limit is somebody waiting behind you: a bus, a milk truck, an ambulance. Running late costs a star but does not end the road, because half a cleared road is a frustrating place to stop. Only a very long delay sends everyone home. The last few scraps in a stretch are also cleared for you once it is nearly done, so the ending is not a hunt for crumbs.",
+      "The colors come from two lights: blue snow before sunrise and the amber beacon turning on the roof. The beacon lights up the snow around the truck, so you can see the shape of the bank as you drive. The trucks, the village and the things buried in the snow were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
