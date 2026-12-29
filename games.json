@@ -2132,5 +2132,64 @@
       "Each group of walls adds one thing. The gym teaches feet, clipping and the jump. Outdoors come a nest you must climb around, a crack that holds your hand and rounded rock that needs chalk. The big wall brings wind, a roof and a night in a hanging tent, and the ice wall lets you plant an axe wherever the ice is solid.",
       "The climber, the holds and the hanging tent were modelled for this game in Blender. The rock faces are built in code and coloured by shaders, and a path finder checked that every wall can be climbed. It runs on three.js, an open-source library, and the sounds are synthesised."
     ]
+  },
+  {
+    "slug": "hilltop-sheepdog",
+    "title": "Hilltop Sheepdog",
+    "tagline": "Send a young sheepdog around a scattered flock and bring every last sheep home before sundown.",
+    "description": "A 3D sheepdog game with a flock that bunches, splits and flows like a real one. Herd sheep across hills, a brook, a village road and a blizzard before dark.",
+    "tag": "Herd",
+    "genreTerm": "sheepdog game",
+    "controls": {
+      "keyboard": "Click the ground, or hold and drag, and the dog runs there. Space barks, Shift lies down or gets up, E sends the second dog once he joins, and Esc pauses.",
+      "touch": "Tap the ground, or hold and drag, and the dog runs there. The buttons at the bottom bark, lie down and send the second dog."
+    },
+    "howToPlay": [
+      "Tap the ground behind the sheep. They walk away from the dog, so where the dog stands decides where they go.",
+      "Bring the small groups together first. One big bunch is easier to steer than three little ones.",
+      "Push the flock through the gate of the pen. The counter shows how many are still out.",
+      "Lie down when they run too fast, and bark when they refuse to move.",
+      "Spend your pay on quicker paws, a bigger voice, wing fences at the gate, a second dog and more."
+    ],
+    "tips": [
+      "If the flock splits, stop pushing. Swing out wide around the strays and turn them back in.",
+      "Barking close to the gate scatters the flock. Lie down there and let them walk in.",
+      "A straight run at the sheep breaks them up. A curve around them keeps them together."
+    ],
+    "mechanics": {
+      "input": "steer-free",
+      "goal": "clear-board",
+      "failure": "timeout",
+      "world": "free-arena"
+    },
+    "faq": [
+      {
+        "q": "How many fields are there?",
+        "a": "Fourteen, spread over a front hill, a wood with a brook, a stone-wall village and a snowy height. New rules keep arriving: lambs to carry, fog, cars, two colors to sort, goats, lightning and wolves. After the last one, a new field opens every day."
+      },
+      {
+        "q": "What happens when the sun goes down?",
+        "a": "If at least three in four sheep are home, the job still counts and you get one star. All of them home is two stars, and all of them home in good time is three. With fewer than that you can go out again right away."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser, including the sheep already penned in the middle of a job. Clearing this site’s browser data erases it, and it does not follow you to another device."
+      }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "Every sheep decides for itself. It keeps near its neighbors, matches their direction, avoids bumping into them and walks away from the dog, faster the closer the dog gets. Nothing steers the flock as a whole, so the way it bunches at the gate and spills around a dog that comes in too straight follows from those few rules.",
+      "The first field had fourteen sheep and ended almost before it began, so it now has seventeen, with two small groups standing off to the sides. Later fields were made about a fifth wider and longer than first drawn, which leaves room to circle behind the flock. Finishing after dark with a few missing still counts, because losing a whole field to one stubborn sheep was no fun.",
+      "The fleece is a set of thin shells drawn one outside the other, with holes that grow towards the tips. At a low angle the outermost shell showed up as a dotted white outline, so the holes now widen at the edge of the body. The animals, the houses and the fences were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
