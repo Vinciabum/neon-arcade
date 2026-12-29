@@ -2295,5 +2295,64 @@
       "Color does the explaining. Bright yellow iron moves easily, orange iron moves less, and dull red iron hardly moves at all. The gauge at the top shows the same thing with a marked band, for anyone who has not learned to read the glow yet. You can go back to the fire at any time, and it only costs you time.",
       "Most of the orders are for farm and house tools: a hand hoe, a door knocker, a cauldron hook, a wind chime. The last one is the missing half of a pair of shears that your old master left unfinished. The forge, the hands and the villagers were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "dinosaur-fossil-dig",
+    "title": "Dinosaur Fossil Dig",
+    "tagline": "Chip away rock, brush the bones clean, and raise giant dinosaur skeletons in your own museum.",
+    "description": "A 3D dinosaur digging game. Break rock with a pick, brush the last soil off the bones, wrap them in plaster and rebuild six huge skeletons over twelve digs.",
+    "tag": "Dig",
+    "genreTerm": "dinosaur digging game",
+    "controls": {
+      "keyboard": "Hold the mouse button and rub the ground to dig, and drag bones into place at the museum. Or move the tool with the arrow keys or WASD and hold Space to use it. Number keys switch tools, T puts up the tent, and Escape pauses.",
+      "touch": "Rub the ground with one finger to dig and brush. Pick tools from the buttons on screen. At the museum, drag each bone to the glowing spot."
+    },
+    "howToPlay": [
+      "Break the hard rock with the pick. When the soil changes color, a bone is close.",
+      "Switch to the brush and rub the bone until the last soil is gone.",
+      "Look after the bones when the weather turns. Put up the tent for sandstorms, and cover bare bone in plaster before it rains.",
+      "Bring the heavy pieces home by crane. Drag sideways and let go over the truck.",
+      "At the museum, drag each bone to the glowing spot until the skeleton stands."
+    ],
+    "tips": [
+      "A pick that hits bone leaves a crack and lowers the Intact score. Near a bone, the chisel and the brush are safer.",
+      "Each dig hides one small fossil away from the big bones, so check the corners before you finish.",
+      "Spend your tickets on the wide brush early. You use the brush on every dig."
+    ],
+    "mechanics": {
+      "input": "drag-object",
+      "goal": "collect",
+      "failure": "none",
+      "world": "single-scene"
+    },
+    "faq": [
+      {
+        "q": "How many dinosaurs can I build?",
+        "a": "Five dinosaurs and one long-necked sea reptile, from a small swift hunter to a giant that almost touches the ceiling. Their bones are spread over twelve digs in a desert, river cliffs, a snowy plateau and a seashore. After the last dig there is a new one every day."
+      },
+      {
+        "q": "Can I lose a dig?",
+        "a": "No. Hitting a bone with the pick leaves a crack and costs you stars, but the dig always goes on. You can do any dig again for a better result."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser. If you leave in the middle of a dig, the holes you dug and the bones you found are still there. Clearing this site’s browser data erases it."
+      }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 4500,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "The ground is not a picture that fades away. It is a fine grid of heights with layers of rock and soil, and every stroke lowers the spot under the tool. The pick breaks off rough chunks, the chisel shaves thin slices, and the brush only moves the loose soil. The bones are real 3D shapes buried in that ground, so they come out a little at a time, highest parts first.",
+      "A dig never fails. Ending the job because of one slip would make people afraid to use the pick, and swinging the pick is half the fun. So a slip leaves a visible crack and lowers the Intact score, and the stars take care of the rest.",
+      "All six skeletons were modelled for this game in Blender, piece by piece, so the bone you lift out of the rock is the same one you hang in the museum. The poses and proportions are simplified, and the places and people are made up. The game is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
