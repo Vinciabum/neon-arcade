@@ -4,6 +4,32 @@
 
 ---
 
+## 2026-12-30 — 3D 게임 열 개 추가: 사이트 열 개, Pogl 여섯 개 공개
+
+| 게임 | Pogl | just1game.com | 커밋 |
+|---|---|---|---|
+| 제설차 기사 / Mountain Snowplow | game-6s3hap (`5c2b2ae5-21f3-45db-b61c-a76bda49aebf`) | mountain-snowplow | d05925b |
+| 야시장 포장마차 / Night Market Kitchen | game-8u5hnp (`3bdc706a-51ff-49a6-bd69-c98157240ada`) | night-market-kitchen | 17bad12 |
+| 산골 열차 기관사 / Mountain Train Driver | game-gwt876 (`04ed4f45-8749-4d37-abce-fb9b2caaf6b7`) | mountain-train-driver | 00659fe |
+| 열기구 조종사 / Sunrise Balloon Pilot | game-725s7w (`3bc1dd9d-5239-4312-913d-6c08f98f21f5`) | sunrise-balloon-pilot | 9aec521 |
+| 산골 대장간 / Village Blacksmith | game-sduzkk (`8acaef89-045a-4b2e-8ea4-9669d2cbc3ba`) | village-blacksmith | 995e1e8 |
+| 공룡 화석 발굴단 / Dinosaur Fossil Dig | game-bt5dnw (`aadd2add-a792-4538-a414-ffaeec938bf0`) | dinosaur-fossil-dig | a6be80c |
+| 소방차 출동 / Ladder Truck Rescue | **보류** (`d405a770-dda3-4240-89b4-81031897c231`) | ladder-truck-rescue | 6da04cb |
+| 도예 공방 / Moon Jar Potter | **보류** (`68214c12-44ee-4c49-8328-e2632e553f83`) | moon-jar-potter | e50e308, 9cebe08 |
+| 암벽 등반가 / Granite Wall Climber | **보류** (`d6cbf502-3b0c-4bc8-b9f4-27343e2b5ca8`) | granite-wall-climber | a22a877 |
+| 목장 양치기 개 / Hilltop Sheepdog | **보류** (`8eb5d50b-0d36-4b18-bff3-2388f406a31f`) | hilltop-sheepdog | 93b4b49 |
+
+- **보류 넷**: Pogl 검사가 "컴퓨터 1440×900 화면을 53초 안에 확인하지 못함"으로 끝나 판이 저장되지 않았다. 원인은 모른다. Pogl 안내가 "자동으로 다시 보내지 말고 사용자에게 보여 주라"여서 Jayden의 답을 기다린다. 새로 만들지 말고 위 gameId에 다시 올린다. 소방차 하나를 먼저 그대로 보내 보고, 또 걸리면 게임 쪽 원인을 찾는다.
+- 확인(Playwright, Mac GPU): Pogl 공개 페이지 여섯 개 모두 세 가지 화면 크기에서 시작까지 오류 0. 사이트 열 페이지 모두 200. `npm test` 251개 통과.
+- 고친 것: 열기구는 `this.audio.level` 없음으로 반려돼 대체값을 넣었다. 화석은 소리 id의 하이픈 때문에 반려돼 밑줄로 바꿨다. 도예는 "More Games" 추천 한도(12)에 걸려 태그를 Craft로 바꿨다.
+- Pogl에 올릴 때: 큰 파일은 경로로 기억된다. 반려 뒤에 고친 파일도 같은 경로면 옛 파일이 쓰인다. 처음 받은 업로드 주소(2시간 유효)에 다시 PUT하거나 내용을 직접 보낸다. manifest의 id와 파일 이름에는 하이픈을 쓰지 않는다.
+- 남은 경고(막지는 않음): 화석은 느린 폰 흉내에서 60초에 멈춤 4번(가장 긴 것 1.6초), 검사기의 세로 폰에서 그림이 191×413으로 흐려짐. 열차는 첫 장면 전 소리 4.1MB, 360×640에서 화면 요소가 46%를 덮음.
+- 자동 플레이로 잰 화석의 길이는 약 23분(목표 25분에 못 미침).
+- 원본: `~/projects/pogl-ports/{snowplow,kitchen,fire,potter,train,climber,balloon,smith,sheepdog,fossil}/`와 각 `-src/`.
+- 확인 못 함: 실제 폰의 속도와 조작, 소리, 로그인 상태의 Pogl 저장, Studio의 imported/Remix 설정.
+
+---
+
 ## 2026-12-28 — 3D 게임 다섯 개 추가: Pogl과 just1game.com 둘 다
 
 | 게임 | Pogl | just1game.com | 커밋 |
