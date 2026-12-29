@@ -2032,5 +2032,64 @@
       "The flames, smoke and steam have no picture files behind them. They are drawn from moving noise patterns, and the three largest clusters of fire cast light on the walls around them, so the street gets darker as you put the fire out.",
       "We decided early that nobody would be hurt in this game. Running out of time brings a second crew instead of a disaster, and the people and animals you bring down are kept in a rescue book with 24 pages."
     ]
+  },
+  {
+    "slug": "moon-jar-potter",
+    "title": "Moon Jar Potter",
+    "tagline": "Press spinning clay into cups, bowls and vases, glaze them, and draw them glowing out of a wood kiln.",
+    "description": "A 3D pottery game. Shape wet clay on a spinning wheel, trim and carve it, pour the glaze and hold the kiln at the right heat for twelve orders.",
+    "tag": "3D",
+    "genreTerm": "pottery game",
+    "controls": {
+      "keyboard": "Drag with the mouse to shape the clay. Or use the arrow keys or WASD to move your hands and hold Space to press. E adds water, Enter finishes a step, R starts with new clay, and Escape pauses.",
+      "touch": "Drag the clay with one finger. The touch lands a little above your fingertip, so your hand never covers the pot. The buttons at the bottom add water, swap the clay and finish a step."
+    },
+    "howToPlay": [
+      "Press the clay down until it stops wobbling, then push into the middle to open it.",
+      "Take hold of the wall and drag upward. The wall gets taller and thinner, and the dashed outline shows the sample shape.",
+      "Slice the pot off the wheel with the wire, then trim the foot or press in the pattern the order asks for.",
+      "Dip the pot or pour the glaze, and watch how thick the coat gets.",
+      "Feed the kiln so the heat follows the band to the end. Then take the pot out and see what the fire did."
+    ],
+    "tips": [
+      "Pull slowly from the bottom to the top. Several gentle pulls make a more even wall than one fast one.",
+      "Dry clay drags and wobbles. Add a little water before a long pull, but not so much that it goes soft.",
+      "For copper red, close the vent when the game asks. With the vent open, the same glaze fires green."
+    ],
+    "mechanics": {
+      "input": "drag-object",
+      "goal": "land-close",
+      "failure": "none",
+      "world": "single-scene"
+    },
+    "faq": [
+      {
+        "q": "How many orders are there?",
+        "a": "Twelve, in a village studio, a night market and a gallery. Each one asks for something new, such as a matching pair, a pierced lantern, a teapot, two glazes on one vase or a bowl mended with gold. After the last one there is a new order every day, and you can make your own pots."
+      },
+      {
+        "q": "What happens if my pot collapses?",
+        "a": "It flops over, and you get fresh clay straight away. A collapse does not end the order, and you can make any order again for more stars."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser. If you leave in the middle of an order, you go on from the step you were on. Clearing this site’s browser data erases it."
+      }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 4500,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "The pot on the wheel is not a model that swaps between shapes. The game keeps the clay as a stack of thin rings, each with its own amount of clay. When you press one ring in, that clay has to go somewhere, so the wall gets taller or the belly swells. A wall pulled too thin starts to wobble, and then it folds.",
+      "On a phone, a finger hides the very thing it is shaping. So the touch point sits a little above the fingertip, and two hands on the wheel show where the pressure lands. The first order is a small cup, shaped so that a few rough strokes already make something you could drink from.",
+      "The glaze is stored as thickness, not as a painted picture. Thick coats run in the kiln, pool in the grooves you carved and thin out at the rim, and the final colour is worked out from that. The last order is a moon jar, thrown as two large bowls and joined rim to rim. The rooms, hands and tools were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
