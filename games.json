@@ -1914,5 +1914,64 @@
       "The food is not a set of pictures that swap when a timer runs out. Each piece carries a number for how cooked each side is, and its color, shine, bubbles and steam all follow that number. You can cook by eye, and the ring is there while you are still learning what done looks like.",
       "Nothing ends a night early. A burnt plate goes in the bin and costs a little, and stars measure how happy the guests were. The stall, the guests and the three streets were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "mountain-train-driver",
+    "title": "Mountain Train Driver",
+    "tagline": "Drive a heavy train through the mountains with one lever and stop it right on the mark.",
+    "description": "A 3D train driving game. Power, coast and brake with one lever, cross high bridges, plow through snow and line the doors up with the platform.",
+    "tag": "3D",
+    "genreTerm": "train driving game",
+    "controls": {
+      "keyboard": "W and S move the lever up for power and down for the brake. Space sounds the horn, E does the job on the button, C changes the view and P pauses. Drag the screen to look around.",
+      "touch": "Drag the lever on the right up for power and down for the brake. Tap the horn on the left, and tap the button above it when one appears."
+    },
+    "howToPlay": [
+      "Push the lever up and wait. The train is heavy, so it gathers speed slowly.",
+      "Put the lever in the middle to roll. The train keeps going a long way without power.",
+      "Pull the lever down early for the station. The yellow arrow shows where you will stop, and the red flag shows where you should.",
+      "Read the line on the left for what is coming: speed limits, horn boards, tunnels, signals and hills.",
+      "Open the doors and drive on. Stop on the mark, arrive on time and ride smoothly for up to three stars."
+    ],
+    "tips": [
+      "Ease the lever up just before the train stops. A hard brake at the very end shakes the passengers and costs comfort.",
+      "On long downhills, brake and let go in turns. Brakes that get too hot stop working well.",
+      "If you stop short, nudge the lever up once and creep to the line. A short correction is better than overshooting."
+    ],
+    "mechanics": {
+      "input": "drag-object",
+      "goal": "land-close",
+      "failure": "timeout",
+      "world": "auto-scroll"
+    },
+    "faq": [
+      {
+        "q": "How many runs are there?",
+        "a": "Twelve, from a spring valley to a blizzard on the last day of the year. New rules keep arriving, such as fog signals, tunnels, fallen rocks, sand for icy climbs and an old steam engine. After the last one, a new daily run appears every day."
+      },
+      {
+        "q": "What happens if I miss the stop line?",
+        "a": "If you stop short, you can creep forward. If you go a little past, the train backs up and you lose points. You only have to repeat a section when you are so late that the passengers give up, and then you start again from the last station."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser, and also at each station in the middle of a run. Clearing this site’s browser data erases it, and it does not follow you to another device."
+      }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "The whole game hangs on one lever. Up is power, the middle is rolling, down is the brake, and the train answers slowly because it is heavy. To make that readable without a manual, a yellow arrow shows where the train would stop if you kept the lever where it is. Stopping well means bringing that arrow to the red flag and then letting go of the brake a little at the end.",
+      "Driving between stations could easily turn into waiting, so each run is laid out with something to do or see along the way: a crossing that needs the horn, children waving, a passing train, a view worth a photo. The track, the hills and the bridges are built by code from a short list for each run, and the daily run mixes a new list every day.",
+      "A small driving program plays all twelve runs from start to finish to check that every station can be reached on time and every obstacle can be cleared. The people were modelled in Blender, the trains and the landscape are built by code, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
