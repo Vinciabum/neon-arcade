@@ -1851,5 +1851,68 @@
       "The time limit is somebody waiting behind you: a bus, a milk truck, an ambulance. Running late costs a star but does not end the road, because half a cleared road is a frustrating place to stop. Only a very long delay sends everyone home. The last few scraps in a stretch are also cleared for you once it is nearly done, so the ending is not a hunt for crumbs.",
       "The colors come from two lights: blue snow before sunrise and the amber beacon turning on the roof. The beacon lights up the snow around the truck, so you can see the shape of the bank as you drive. The trucks, the village and the things buried in the snow were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "night-market-kitchen",
+    "title": "Night Market Kitchen",
+    "tagline": "Run a tiny street food stall on a rainy night, and get every plate just right for the regulars.",
+    "description": "A 3D cooking game set at a rainy night market. Flip egg bread, toss scallion pancakes, stir tteokbokki and serve your regulars across 12 nights.",
+    "tag": "3D",
+    "genreTerm": "street food cooking game",
+    "controls": {
+      "keyboard": "Click the food, or use the number keys 1 to 4 for each stove. Space hands over a finished plate. Esc pauses.",
+      "touch": "Tap the food to do the next step. Tap a finished plate to serve it, and tap a guest to read your note about them."
+    },
+    "howToPlay": [
+      "Guests sit down at the counter and show you what they want.",
+      "Tap a pan, pot or grill to start cooking. Each tap does the next step for that dish.",
+      "Watch the color of the food and the ring around it. Tap when the ring turns green.",
+      "Finished food moves to the shelf in front of you. Tap the plate to serve it.",
+      "After each night, spend what you earned on the stall: wider griddles, stronger burners, lights, a radio and more."
+    ],
+    "tips": [
+      "Keep one extra portion going when the stall is busy. Fish cakes hold up well in the pot.",
+      "Some guests want their food crispy and some want it soft. For crispy, leave it on a little longer before you take it off.",
+      "Regulars just ask for the usual. Tap them to see your note if you forget what it is."
+    ],
+    "mechanics": {
+      "input": "tap-target",
+      "goal": "make",
+      "failure": "none",
+      "world": "single-scene"
+    },
+    "faq": [
+      {
+        "q": "How many dishes and nights are there?",
+        "a": "Eight dishes and twelve nights, in a rainy alley, at a riverside market and at a harbor fireworks festival. After the twelfth night, a new menu opens every day."
+      },
+      {
+        "q": "Can I lose a night?",
+        "a": "No. Burnt food costs a little money and slow service costs you a happy guest, but the night always goes on. You can play any night again for more stars."
+      },
+      {
+        "q": "What is tteokbokki?",
+        "a": "Chewy rice cakes simmered in a sweet and spicy red sauce, a common Korean street food. The game also has egg bread, fish cake skewers, scallion pancakes, chicken skewers, noodle soup, hotteok, which is a pancake with melted sugar inside, and a stir-fry made with soondae, a Korean sausage."
+      },
+      {
+        "q": "Does the game save my progress?",
+        "a": "Yes, in your own browser. If you leave in the middle of a night, you go on from the guests you had already served. Clearing this site’s browser data erases it."
+      }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 9000,
+    "captureQuery": "show",
+    "portals": {
+      "gamedistribution": null,
+      "gamepix": null,
+      "crazygames": null
+    },
+    "notes": [
+      "Every dish asks for something different from your hand. Egg bread is flipped once. A scallion pancake has to be tossed and then caught. Tteokbokki sticks in patches, so you stir the spot that needs it. Noodles foam up three times, and each time you calm them with cold water. Hotteok wants exactly two presses, because a third one squeezes the sugar out.",
+      "The food is not a set of pictures that swap when a timer runs out. Each piece carries a number for how cooked each side is, and its color, shine, bubbles and steam all follow that number. You can cook by eye, and the ring is there while you are still learning what done looks like.",
+      "Nothing ends a night early. A burnt plate goes in the bin and costs a little, and stars measure how happy the guests were. The stall, the guests and the three streets were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
+    ]
   }
 ]
