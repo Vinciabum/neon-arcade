@@ -2091,5 +2091,46 @@
       "On a phone, a finger hides the very thing it is shaping. So the touch point sits a little above the fingertip, and two hands on the wheel show where the pressure lands. The first order is a small cup, shaped so that a few rough strokes already make something you could drink from.",
       "The glaze is stored as thickness, not as a painted picture. Thick coats run in the kiln, pool in the grooves you carved and thin out at the rim, and the final colour is worked out from that. The last order is a moon jar, thrown as two large bowls and joined rim to rim. The rooms, hands and tools were modelled for this game in Blender, and it is drawn in 3D with three.js, an open-source library."
     ]
+  },
+  {
+    "slug": "granite-wall-climber",
+    "title": "Granite Wall Climber",
+    "tagline": "Place each hand and foot yourself, clip the rope, and climb from a gym wall to a frozen summit.",
+    "description": "A 3D rock climbing game where you move every hand and foot yourself. Shift your weight, jump for far holds, clip the rope and climb twelve walls to a sunrise.",
+    "tag": "Climb",
+    "genreTerm": "rock climbing game",
+    "controls": {
+      "keyboard": "Drag a hand or foot to a hold with the mouse, or click a hold. Arrow keys look around, the wheel zooms, E clips the rope, C chalks up. Esc rests.",
+      "touch": "Drag the ring on a hand or foot to a hold, or tap a hold and the nearest limb goes. Drag an empty spot to look around."
+    },
+    "howToPlay": [
+      "Drag the ring on a hand to a hold above. Then bring your feet up under you.",
+      "Watch the arm rings. They empty while your arms carry you and refill when your weight sits on your feet.",
+      "Press Clip rope at each bolt. If you fall, the rope catches you and you start again from the last one.",
+      "For the far orange holds, drag towards them, wait for the circle to fill and let go to jump.",
+      "Bring both hands to the top hold to finish the wall, then spend the page fee on better gear."
+    ],
+    "tips": [
+      "Step high before you reach. A raised foot makes the next hold closer and costs no arm strength.",
+      "When the wind or snow warning shows, stop with all four limbs on and wait for it to pass.",
+      "Three stars need no falls and a small number of moves, so look for holds you can skip."
+    ],
+    "mechanics": { "input": "drag-object", "goal": "climb", "failure": "fall", "world": "vertical-scroll" },
+    "faq": [
+      { "q": "What happens when I fall?", "a": "The rope catches you and the climber swings for a moment, unhurt. You carry on from the last bolt you clipped, or from the ground if you had not clipped one." },
+      { "q": "How many walls are there?", "a": "Twelve, in four places: an indoor gym, riverside rock, a big granite wall and an ice wall. After the last one, a new wall of the day opens every day." },
+      { "q": "Does it save my climb?", "a": "Yes, in this browser. If you leave halfway up a wall, you come back at the last bolt you clipped." }
+    ],
+    "releasedAt": "2026-12-29",
+    "status": "published",
+    "featured": false,
+    "captureFromMs": 6000,
+    "captureQuery": "show",
+    "portals": { "gamedistribution": null, "gamepix": null, "crazygames": null },
+    "notes": [
+      "You move one hand or one foot at a time, and the body works out the rest. Its weight settles between the points that are attached, so the same hold can feel close or far depending on where your feet are. That is why there is no climb button: the choice of which limb goes next is the whole game.",
+      "Each group of walls adds one thing. The gym teaches feet, clipping and the jump. Outdoors come a nest you must climb around, a crack that holds your hand and rounded rock that needs chalk. The big wall brings wind, a roof and a night in a hanging tent, and the ice wall lets you plant an axe wherever the ice is solid.",
+      "The climber, the holds and the hanging tent were modelled for this game in Blender. The rock faces are built in code and coloured by shaders, and a path finder checked that every wall can be climbed. It runs on three.js, an open-source library, and the sounds are synthesised."
+    ]
   }
 ]
