@@ -4,7 +4,7 @@
 
 ---
 
-## 2026-12-30 — 3D 게임 열 개 추가: 사이트 열 개, Pogl 여덟 개 공개
+## 2026-12-30 — 3D 게임 열 개 추가: 사이트와 Pogl에 열 개 모두 공개
 
 | 게임 | Pogl | just1game.com | 커밋 |
 |---|---|---|---|
@@ -15,13 +15,14 @@
 | 산골 대장간 / Village Blacksmith | game-sduzkk (`8acaef89-045a-4b2e-8ea4-9669d2cbc3ba`) | village-blacksmith | 995e1e8 |
 | 공룡 화석 발굴단 / Dinosaur Fossil Dig | game-bt5dnw (`aadd2add-a792-4538-a414-ffaeec938bf0`) | dinosaur-fossil-dig | a6be80c |
 | 소방차 출동 / Ladder Truck Rescue | game-29ncxf (`d405a770-dda3-4240-89b4-81031897c231`) | ladder-truck-rescue | 6da04cb |
-| 도예 공방 / Moon Jar Potter | **보류** (`68214c12-44ee-4c49-8328-e2632e553f83`) | moon-jar-potter | e50e308, 9cebe08 |
+| 도예 공방 / Moon Jar Potter | game-tpjejh (`68214c12-44ee-4c49-8328-e2632e553f83`, version 2) | moon-jar-potter | e50e308, 9cebe08 |
 | 암벽 등반가 / Granite Wall Climber | game-qhjare (`d6cbf502-3b0c-4bc8-b9f4-27343e2b5ca8`) | granite-wall-climber | a22a877 |
-| 목장 양치기 개 / Hilltop Sheepdog | **보류** (`8eb5d50b-0d36-4b18-bff3-2388f406a31f`) | hilltop-sheepdog | 93b4b49 |
+| 목장 양치기 개 / Hilltop Sheepdog | game-ak5yun (`8eb5d50b-0d36-4b18-bff3-2388f406a31f`) | hilltop-sheepdog | 93b4b49 |
 
-- **보류 둘(도예, 양치기 개)**: 넷이 "컴퓨터 1440×900 화면을 53초 안에 확인하지 못함"으로 보류됐고, Jayden의 허락("다시 보내")으로 고치지 않고 다시 보냈다. 소방차와 암벽은 통과해 공개했고, 도예와 양치기 개는 같은 이유로 또 보류됐다.
-- 의심되는 원인(증명은 안 됨): 그래픽 장치가 없는 환경 흉내(swiftshader, CPU 4배 느림)에서 가장 긴 멈춤이 도예 3.7초, 양치기 개 8.8초였다. 첫 화면에서 셰이더를 한꺼번에 준비하기 때문이다. 그런 환경에서만 해상도를 낮추고 재질을 한 프레임에 하나씩 준비하게 고쳐 도예 0.5초, 양치기 개 2.6초로 줄였다. 고친 판은 `~/projects/pogl-ports/{potter,sheepdog}/`에 있고 이전 판은 `*-src/old/before-slow/`에 있다. **아직 Pogl에 보내지 않았다.** Jayden의 답을 받고 위 gameId에 올린다(새로 만들지 않는다). 재는 도구: `pogl-ports/balloon-src/stall.mjs <폴더> <포트>`. 사이트 판은 고치지 않았다.
-- 확인(Playwright, Mac GPU): Pogl 공개 페이지 여덟 개 모두 세 가지 화면 크기에서 시작까지 오류 0. 사이트 열 페이지 모두 200. `npm test` 251개 통과.
+- 보류됐던 넷: 넷이 "컴퓨터 1440×900 화면을 53초 안에 확인하지 못함"으로 보류됐고, Jayden의 허락("다시 보내")으로 고치지 않고 다시 보냈다. 소방차와 암벽은 통과해 공개했고, 도예와 양치기 개는 같은 이유로 또 보류됐다. 둘은 고친 뒤 12-31에 Jayden의 허락("보내고 공개해")으로 다시 보내 통과하고 공개했다.
+- 시간 초과의 원인으로 보이는 것(고친 뒤 시간 초과는 사라졌다): 그래픽 장치가 없는 환경 흉내(swiftshader, CPU 4배 느림)에서 가장 긴 멈춤이 도예 3.7초, 양치기 개 8.8초였다. 첫 화면에서 셰이더를 한꺼번에 준비하기 때문이다. 그런 환경에서만 해상도를 낮추고 재질을 한 프레임에 하나씩 준비하게 고쳐 도예 0.5초, 양치기 개 2.6초로 줄였다. 고친 판은 `~/projects/pogl-ports/{potter,sheepdog}/`에 있고 이전 판은 `*-src/old/before-slow/`에 있다. 재는 도구: `pogl-ports/balloon-src/stall.mjs <폴더> <포트>`. 사이트 판은 고치지 않았다.
+- 다시 보내며 나온 문제 둘: ① 도예 version 1은 통과했지만 그림이 화면 왼쪽 아래에만 나왔다. 느린 환경용 준비가 viewport를 `innerWidth`로 되돌렸는데 Pogl은 렌더러를 실제 픽셀 크기로 잡는다. `renderer.getSize()`로 되돌리게 고쳤다. **version 1로 되돌리지 않는다.** 검사를 통과해도 스크린샷을 꼭 본다. ② 양치기 개는 CSS 안 SVG data URI의 `url(%23f)`를 Pogl이 파일로 요청해 404로 반려됐다. 질감을 webp data URI로 구워 넣었다(이전 CSS는 `sheepdog-src/old/before-fuzz/`).
+- 확인(Playwright, Mac GPU): Pogl 공개 페이지 열 개 모두 세 가지 화면 크기에서 시작까지 오류 0. 사이트 열 페이지 모두 200. `npm test` 251개 통과.
 - 고친 것: 열기구는 `this.audio.level` 없음으로 반려돼 대체값을 넣었다. 화석은 소리 id의 하이픈 때문에 반려돼 밑줄로 바꿨다. 도예는 "More Games" 추천 한도(12)에 걸려 태그를 Craft로 바꿨다.
 - Pogl에 올릴 때: 큰 파일은 경로로 기억된다. 반려 뒤에 고친 파일도 같은 경로면 옛 파일이 쓰인다. 처음 받은 업로드 주소(2시간 유효)에 다시 PUT하거나 내용을 직접 보낸다. manifest의 id와 파일 이름에는 하이픈을 쓰지 않는다.
 - 남은 경고(막지는 않음): 화석은 느린 폰 흉내에서 60초에 멈춤 4번(가장 긴 것 1.6초), 검사기의 세로 폰에서 그림이 191×413으로 흐려짐. 열차는 첫 장면 전 소리 4.1MB, 360×640에서 화면 요소가 46%를 덮음.
